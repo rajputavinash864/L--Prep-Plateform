@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Angular & TypeScript – L1 Prep</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="site-logo"><span class="logo-icon">🎯</span><span>L1 Prep Platform</span></a>
+    <nav class="header-nav">
+      <a href="../index.html">🏠 Home</a>
+      <a href="linq-ef.html">LINQ &amp; EF</a>
+      <a href="adonet.html">ADO.NET</a>
+      <a href="csharp.html">C#/.NET</a>
+      <a href="aspnet.html">ASP.NET</a>
+      <a href="javascript.html">JS/jQuery</a>
+      <a href="sql.html">SQL</a>
+      <a href="angular.html" class="active">Angular</a>
+      <a href="testing.html">Testing</a>
+      <a href="code-mcq.html">Code MCQs</a>
+      <a href="pattern-mcq.html">Pattern MCQs</a>
+    </nav>
+  </div>
+</header>
+<main class="main-container">
+  <div class="topic-header">
+    <div class="topic-breadcrumb"><a href="../index.html">Home</a> › Angular &amp; TypeScript</div>
+    <h1>🅰️ Angular &amp; TypeScript</h1>
+    <p>Components, Directives, Lifecycle Hooks, Data Binding, Services, Routing, Observables — all from real exam questions.</p>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab-revision">📖 Quick Revision</button>
+    <button class="tab-btn" data-tab="tab-practice">🎯 Practice MCQs</button>
+    <button class="tab-btn" data-tab="tab-cheatsheet">📋 Cheat Sheet</button>
+  </div>
+  <div class="tab-panel active" id="tab-revision">
+    <div class="revision-card">
+      <h3>🔑 Angular Key Facts</h3>
+      <ul>
+        <li><strong>AngularJS (1.x):</strong> MVC with controllers. <strong>Angular 2+:</strong> Component-based.</li>
+        <li><strong>Two-way binding:</strong> [(ngModel)] — banana in a box</li>
+        <li><strong>One-way in:</strong> [property] — component → view</li>
+        <li><strong>One-way out:</strong> (event) — view → component</li>
+        <li><strong>@Input():</strong> receive data from parent</li>
+        <li><strong>@Output() + EventEmitter:</strong> send events to parent</li>
+        <li><strong>Structural directives:</strong> *ngFor, *ngIf (use * prefix)</li>
+        <li><strong>RouterLink:</strong> replaces href for Angular navigation</li>
+        <li><strong>RouterModule.forRoot(routes):</strong> register routes in root module</li>
+        <li><strong>ngOnChanges:</strong> fires when @Input properties change</li>
+        <li><strong>ngOnInit:</strong> best place for initialization and service calls</li>
+        <li><strong>Observable:</strong> async array — emits multiple values over time</li>
+        <li><strong>@Injectable():</strong> marks service for dependency injection</li>
+        <li><strong>constructor(private svc: Service):</strong> Angular DI syntax</li>
+        <li><strong>AppModule bootstraps</strong> the application</li>
+      </ul>
+    </div>
+    <div class="revision-card">
+      <h3>📋 Lifecycle Hooks Order</h3>
+      <table class="formula-table">
+        <tr><th>Hook</th><th>When Called</th></tr>
+        <tr><td>constructor</td><td>First — before any hook</td></tr>
+        <tr><td><strong>ngOnChanges</strong></td><td>When @Input properties change</td></tr>
+        <tr><td><strong>ngOnInit</strong></td><td>Once after first ngOnChanges — initialization</td></tr>
+        <tr><td>ngDoCheck</td><td>Every change detection cycle</td></tr>
+        <tr><td>ngAfterContentInit</td><td>After content projection</td></tr>
+        <tr><td>ngAfterViewInit</td><td>After view is initialized</td></tr>
+        <tr><td>ngOnDestroy</td><td>Before component is destroyed</td></tr>
+      </table>
+    </div>
+    <div class="revision-card">
+      <h3>📝 TypeScript Key Syntax</h3>
+      <div class="code-block">
+<span class="cm">// Default parameter</span>
+<span class="kw">function</span> add(a: number, b: number = <span class="num">1</span>) { <span class="kw">return</span> a + b; }
+
+<span class="cm">// Rest parameter</span>
+<span class="kw">function</span> sum(...params: number[]) { }
+
+<span class="cm">// Arrow function</span>
+<span class="kw">const</span> remainder = (num: number, num2: number) =&gt; num % num2;
+
+<span class="cm">// Two-way binding</span>
+&lt;input [(ngModel)]="name"&gt;
+
+<span class="cm">// Output event</span>
+@Output() myEvent = <span class="kw">new</span> EventEmitter&lt;string&gt;();
+      </div>
+    </div>
+  </div>
+  <div class="tab-panel" id="tab-practice">
+    <div id="mcq-container"></div>
+  </div>
+  <div class="tab-panel" id="tab-cheatsheet">
+    <div class="revision-card">
+      <h3>⚡ Angular Quick Reference</h3>
+      <table class="formula-table">
+        <tr><th>Question</th><th>Answer</th></tr>
+        <tr><td>Two-way binding syntax</td><td>[(ngModel)]</td></tr>
+        <tr><td>AngularJS pattern</td><td>MVC</td></tr>
+        <tr><td>Angular 2+ pattern</td><td>Component-based</td></tr>
+        <tr><td>@Input changes hook</td><td>ngOnChanges</td></tr>
+        <tr><td>Initialization hook</td><td>ngOnInit</td></tr>
+        <tr><td>Custom event decorator</td><td>@Output()</td></tr>
+        <tr><td>Navigation directive</td><td>RouterLink</td></tr>
+        <tr><td>Register routes</td><td>RouterModule.forRoot(routes)</td></tr>
+        <tr><td>Structural directive prefix</td><td>* (asterisk)</td></tr>
+        <tr><td>Angular DI syntax</td><td>constructor(private svc: Service)</td></tr>
+        <tr><td>@Injectable() purpose</td><td>Marks class for DI, declares dependencies</td></tr>
+        <tr><td>Observable description</td><td>Async array, multiple values over time</td></tr>
+        <tr><td>App entry point</td><td>AppModule</td></tr>
+        <tr><td>Default parameter syntax</td><td>function f(a, b = 1)</td></tr>
+        <tr><td>Rest parameter syntax</td><td>function f(...params)</td></tr>
+        <tr><td>Arrow function 2 params</td><td>(a, b) => expression</td></tr>
+        <tr><td>@Pipe decorator</td><td>Defines pipe name for templates</td></tr>
+        <tr><td>Component injector</td><td>Each component has its own injector</td></tr>
+      </table>
+    </div>
+  </div>
+</main>
+<script src="../js/app.js"></script>
+<script src="../data/angular-questions.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => { initMCQ(allAngularFinal2, 'mcq-container'); });
+</script>
+
+<!-- Floating Controls -->
+<div class="font-controls">
+  <button class="font-btn" onclick="setFontSize(currentFontSize+2)" title="Increase font size">A+</button>
+  <button class="font-btn" id="darkModeBtn" onclick="toggleDarkMode()" title="Toggle Dark Mode" style="font-size:1.2rem">🌙</button>
+  <button class="font-btn" onclick="setFontSize(currentFontSize-2)" title="Decrease font size">A-</button>
+</div>
+
+</body>
+</html>

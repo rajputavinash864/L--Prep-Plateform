@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADO.NET – L1 Prep</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="site-logo">
+      <span class="logo-icon">🎯</span><span>L1 Prep Platform</span>
+    </a>
+    <nav class="header-nav">
+      <a href="../index.html">🏠 Home</a>
+      <a href="linq-ef.html">LINQ &amp; EF</a>
+      <a href="adonet.html" class="active">ADO.NET</a>
+      <a href="csharp.html">C#/.NET</a>
+      <a href="aspnet.html">ASP.NET</a>
+      <a href="javascript.html">JS/jQuery</a>
+      <a href="sql.html">SQL</a>
+      <a href="angular.html">Angular</a>
+      <a href="testing.html">Testing</a>
+      <a href="code-mcq.html">Code MCQs</a>
+      <a href="pattern-mcq.html">Pattern MCQs</a>
+    </nav>
+  </div>
+</header>
+
+<main class="main-container">
+
+  <div class="topic-header">
+    <div class="topic-breadcrumb"><a href="../index.html">Home</a> › ADO.NET</div>
+    <h1>🗄️ ADO.NET</h1>
+    <p>Master DataSet, DataReader, DataAdapter, Transactions, Connection Pooling and more.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab-revision">📖 Quick Revision</button>
+    <button class="tab-btn" data-tab="tab-practice">🎯 Practice MCQs</button>
+    <button class="tab-btn" data-tab="tab-cheatsheet">📋 Cheat Sheet</button>
+  </div>
+
+  <!-- REVISION TAB -->
+  <div class="tab-panel active" id="tab-revision">
+
+    <div class="revision-card">
+      <h3>🏗️ ADO.NET Architecture Overview</h3>
+      <p>ADO.NET has two main architectures:</p>
+      <table class="formula-table">
+        <tr><th>Architecture</th><th>Key Objects</th><th>Characteristics</th></tr>
+        <tr><td><strong>Connected</strong></td><td>Connection, Command, DataReader</td><td>Requires open connection, forward-only, fast, read-only</td></tr>
+        <tr><td><strong>Disconnected</strong></td><td>DataSet, DataAdapter, CommandBuilder</td><td>No active connection needed, in-memory, supports CRUD</td></tr>
+      </table>
+      <div class="key-point"><strong>Core of Disconnected Architecture:</strong> DataSet — caches data locally on the client.</div>
+    </div>
+
+    <div class="revision-card">
+      <h3>📊 Command Object Methods (VERY IMPORTANT)</h3>
+      <table class="formula-table">
+        <tr><th>Method</th><th>Returns</th><th>Use For</th></tr>
+        <tr><td><strong>ExecuteNonQuery()</strong></td><td>int (rows affected)</td><td>INSERT, UPDATE, DELETE</td></tr>
+        <tr><td><strong>ExecuteScalar()</strong></td><td>object (single value)</td><td>SUM, COUNT, MAX, MIN</td></tr>
+        <tr><td><strong>ExecuteReader()</strong></td><td>DataReader</td><td>SELECT (multiple rows)</td></tr>
+        <tr><td><strong>ExecuteXmlReader()</strong></td><td>XmlReader</td><td>SELECT ... FOR XML</td></tr>
+      </table>
+      <div class="tip-box">⚠️ ExecuteNonQuery returns -1 for SELECT statements (not the row count)!</div>
+    </div>
+
+    <div class="revision-card">
+      <h3>🔄 DataReader vs DataSet</h3>
+      <table class="formula-table">
+        <tr><th>Feature</th><th>DataReader</th><th>DataSet</th></tr>
+        <tr><td>Connection</td><td>Requires open connection</td><td>Disconnected</td></tr>
+        <tr><td>Direction</td><td>Forward-only</td><td>Any direction</td></tr>
+        <tr><td>Memory</td><td>One row at a time</td><td>All data in memory</td></tr>
+        <tr><td>Speed</td><td>Very fast</td><td>Slower</td></tr>
+        <tr><td>Update</td><td>Read-only (NO update)</td><td>Supports CRUD</td></tr>
+        <tr><td>Tables</td><td>Single result set</td><td>Multiple tables</td></tr>
+        <tr><td>XML</td><td>No</td><td>Serialized as XML</td></tr>
+      </table>
+    </div>
+
+    <div class="revision-card">
+      <h3>📋 DataRow RowState Values</h3>
+      <table class="formula-table">
+        <tr><th>RowState</th><th>Meaning</th><th>CommandBuilder Generates</th></tr>
+        <tr><td><strong>Added</strong></td><td>New row added to DataTable</td><td>InsertCommand</td></tr>
+        <tr><td><strong>Modified</strong></td><td>Existing row was changed</td><td>UpdateCommand</td></tr>
+        <tr><td><strong>Deleted</strong></td><td>Row marked for deletion</td><td>DeleteCommand</td></tr>
+        <tr><td><strong>Unchanged</strong></td><td>No changes since last AcceptChanges</td><td>No command</td></tr>
+        <tr><td><strong>Detached</strong></td><td>Not part of any DataTable</td><td>No command</td></tr>
+      </table>
+    </div>
+
+    <div class="revision-card">
+      <h3>🔗 Transaction Steps (Connected Architecture)</h3>
+      <div class="code-block">
+<span class="cm">// Step 1: Open connection</span>
+SqlConnection conn = <span class="kw">new</span> SqlConnection(connStr);
+conn.Open();
+
+<span class="cm">// Step 2: Begin transaction</span>
+SqlTransaction tran = conn.BeginTransaction();
+
+<span class="cm">// Step 3: Execute queries</span>
+SqlCommand cmd = <span class="kw">new</span> SqlCommand(<span class="str">"INSERT..."</span>, conn, tran);
+cmd.ExecuteNonQuery();
+
+<span class="cm">// Step 4: Commit or Rollback</span>
+tran.Commit();   <span class="cm">// or tran.Rollback();</span>
+
+<span class="cm">// Step 5: Close connection</span>
+conn.Close();
+      </div>
+      <div class="key-point"><strong>Transaction order: Open → Begin → Execute → Commit/Rollback → Close</strong></div>
+    </div>
+
+    <div class="revision-card">
+      <h3>⚡ Key ADO.NET Facts</h3>
+      <ul>
+        <li><strong>Connection Pooling:</strong> Reuses connections → improves performance and scalability</li>
+        <li><strong>DataAdapter.Fill():</strong> Auto-opens and closes connection</li>
+        <li><strong>DataView:</strong> Sorted/filtered view of DataTable (use RowFilter property)</li>
+        <li><strong>CommandBuilder:</strong> Auto-generates INSERT/UPDATE/DELETE for DataAdapter</li>
+        <li><strong>NextResult():</strong> Moves DataReader to next result set in batch queries</li>
+        <li><strong>SequentialAccess:</strong> CommandBehavior for large binary/string data</li>
+        <li><strong>Connection string:</strong> Always store in Configuration File (web.config/app.config)</li>
+        <li><strong>DbProviderFactory:</strong> For database-independent applications</li>
+        <li><strong>DataTable.Select():</strong> Returns DataRow[] (array of DataRow)</li>
+        <li><strong>DataTable.DefaultView:</strong> Returns DataView</li>
+        <li><strong>SQL Server money → .NET decimal</strong></li>
+        <li><strong>await:</strong> Waits for async method to complete</li>
+        <li><strong>async method returns:</strong> Task or Task&lt;T&gt;</li>
+      </ul>
+    </div>
+
+    <div class="revision-card">
+      <h3>🔑 DataSet Key Methods</h3>
+      <table class="formula-table">
+        <tr><th>Method/Property</th><th>Purpose</th></tr>
+        <tr><td>HasChanges()</td><td>Check if DataSet has pending changes</td></tr>
+        <tr><td>GetChanges()</td><td>Get DataSet with only changed rows</td></tr>
+        <tr><td>AcceptChanges()</td><td>Commit all pending changes</td></tr>
+        <tr><td>RejectChanges()</td><td>Rollback all pending changes</td></tr>
+        <tr><td>Tables["name"]</td><td>Access a DataTable by name</td></tr>
+        <tr><td>Tables[0].Rows</td><td>Access rows of first table</td></tr>
+        <tr><td>FillSchema()</td><td>Fill schema info (structure) without data</td></tr>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- PRACTICE TAB -->
+  <div class="tab-panel" id="tab-practice">
+    <div id="mcq-container"></div>
+  </div>
+
+  <!-- CHEAT SHEET TAB -->
+  <div class="tab-panel" id="tab-cheatsheet">
+    <div class="revision-card">
+      <h3>⚡ ADO.NET Quick Reference</h3>
+      <table class="formula-table">
+        <tr><th>Question</th><th>Answer</th></tr>
+        <tr><td>Core of disconnected architecture</td><td>DataSet</td></tr>
+        <tr><td>Bridge between DataSet and DB</td><td>DataAdapter</td></tr>
+        <tr><td>Auto-generates SQL for DataAdapter</td><td>CommandBuilder</td></tr>
+        <tr><td>Forward-only, read-only, fast</td><td>DataReader</td></tr>
+        <tr><td>Single value query (SUM, COUNT)</td><td>ExecuteScalar()</td></tr>
+        <tr><td>INSERT/UPDATE/DELETE</td><td>ExecuteNonQuery()</td></tr>
+        <tr><td>Multiple rows SELECT</td><td>ExecuteReader()</td></tr>
+        <tr><td>Check DataSet changes</td><td>HasChanges()</td></tr>
+        <tr><td>Row was modified → RowState</td><td>Modified</td></tr>
+        <tr><td>Row was added → RowState</td><td>Added</td></tr>
+        <tr><td>Next result set in DataReader</td><td>NextResult()</td></tr>
+        <tr><td>Large binary data in DataReader</td><td>CommandBehavior.SequentialAccess</td></tr>
+        <tr><td>Reuse connections for performance</td><td>Connection Pooling</td></tr>
+        <tr><td>Store connection string</td><td>Configuration File</td></tr>
+        <tr><td>DB-independent connection</td><td>DbProviderFactory</td></tr>
+        <tr><td>DataTable.Select() returns</td><td>DataRow[]</td></tr>
+        <tr><td>DataTable.DefaultView returns</td><td>DataView</td></tr>
+        <tr><td>SQL money → .NET type</td><td>decimal</td></tr>
+        <tr><td>Async method returns</td><td>Task or Task&lt;T&gt;</td></tr>
+        <tr><td>Wait for async method</td><td>await keyword</td></tr>
+        <tr><td>DataAdapter.Fill() connection</td><td>Auto-opens and closes</td></tr>
+        <tr><td>DataReader supports update?</td><td>NO — read-only</td></tr>
+        <tr><td>Transaction order</td><td>Open→Begin→Execute→Commit/Rollback→Close</td></tr>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<script src="../js/app.js"></script>
+<script src="../data/adonet-questions.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    initMCQ(allAdoNetFinal2, 'mcq-container');
+  });
+</script>
+
+<!-- Floating Controls -->
+<div class="font-controls">
+  <button class="font-btn" onclick="setFontSize(currentFontSize+2)" title="Increase font size">A+</button>
+  <button class="font-btn" id="darkModeBtn" onclick="toggleDarkMode()" title="Toggle Dark Mode" style="font-size:1.2rem">🌙</button>
+  <button class="font-btn" onclick="setFontSize(currentFontSize-2)" title="Decrease font size">A-</button>
+</div>
+
+</body>
+</html>

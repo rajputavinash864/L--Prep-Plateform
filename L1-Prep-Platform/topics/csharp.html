@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C# / .NET Fundamentals – L1 Prep</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="site-logo">
+      <span class="logo-icon">🎯</span><span>L1 Prep Platform</span>
+    </a>
+    <nav class="header-nav">
+      <a href="../index.html">🏠 Home</a>
+      <a href="linq-ef.html">LINQ &amp; EF</a>
+      <a href="adonet.html">ADO.NET</a>
+      <a href="csharp.html" class="active">C#/.NET</a>
+      <a href="aspnet.html">ASP.NET</a>
+      <a href="javascript.html">JS/jQuery</a>
+      <a href="sql.html">SQL</a>
+      <a href="angular.html">Angular</a>
+      <a href="testing.html">Testing</a>
+      <a href="code-mcq.html">Code MCQs</a>
+      <a href="pattern-mcq.html">Pattern MCQs</a>
+    </nav>
+  </div>
+</header>
+
+<main class="main-container">
+
+  <div class="topic-header">
+    <div class="topic-breadcrumb"><a href="../index.html">Home</a> › C# / .NET Fundamentals</div>
+    <h1>⚙️ C# / .NET Fundamentals</h1>
+    <p>CLR, Generics, Delegates, Events, Collections, OOP, Exception Handling, Serialization — all from real exam questions.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab-revision">📖 Quick Revision</button>
+    <button class="tab-btn" data-tab="tab-practice">🎯 Practice MCQs</button>
+    <button class="tab-btn" data-tab="tab-cheatsheet">📋 Cheat Sheet</button>
+  </div>
+
+  <!-- REVISION TAB -->
+  <div class="tab-panel active" id="tab-revision">
+
+    <div class="revision-card">
+      <h3>🏗️ .NET Architecture</h3>
+      <table class="formula-table">
+        <tr><th>Component</th><th>Role</th></tr>
+        <tr><td><strong>CLR</strong></td><td>Compiles MSIL/IL to native code (via JIT), manages memory, security</td></tr>
+        <tr><td><strong>JIT Compiler</strong></td><td>Part of CLR — converts IL to native machine code at runtime</td></tr>
+        <tr><td><strong>Garbage Collector</strong></td><td>Automatic memory management — resolves memory leaks</td></tr>
+        <tr><td><strong>CTS</strong></td><td>Common Type System — defines all types across .NET languages</td></tr>
+        <tr><td><strong>CLS</strong></td><td>Common Language Specification — rules for language interoperability</td></tr>
+        <tr><td><strong>BCL</strong></td><td>Base Class Library — core .NET classes (System, Collections, IO, etc.)</td></tr>
+      </table>
+      <div class="key-point"><strong>CLR TRUE facts:</strong> Language-neutral, memory protection, runs managed apps, GC. Does NOT run unmanaged apps.</div>
+    </div>
+
+    <div class="revision-card">
+      <h3>🔑 Access Modifiers</h3>
+      <table class="formula-table">
+        <tr><th>Modifier</th><th>Accessible From</th></tr>
+        <tr><td><strong>public</strong></td><td>Anywhere</td></tr>
+        <tr><td><strong>private</strong></td><td>Same class only</td></tr>
+        <tr><td><strong>protected</strong></td><td>Same class + derived classes</td></tr>
+        <tr><td><strong>internal</strong></td><td>Same assembly only</td></tr>
+        <tr><td><strong>protected internal</strong></td><td>Same assembly OR derived classes</td></tr>
+      </table>
+      <div class="key-point"><strong>Default access:</strong> Top-level class = <strong>internal</strong>. Class members = <strong>private</strong>. Interface members = <strong>public</strong>.</div>
+    </div>
+
+    <div class="revision-card">
+      <h3>📊 C# Data Types — Sizes</h3>
+      <table class="formula-table">
+        <tr><th>Type</th><th>Size</th><th>Range</th></tr>
+        <tr><td>byte</td><td>8 bits</td><td>0 to 255</td></tr>
+        <tr><td>short</td><td>16 bits</td><td>-32,768 to 32,767</td></tr>
+        <tr><td>int</td><td>32 bits</td><td>-2.1B to 2.1B</td></tr>
+        <tr><td><strong>long</strong></td><td><strong>64 bits</strong></td><td>-9.2 quintillion to 9.2 quintillion</td></tr>
+        <tr><td>float</td><td>32 bits</td><td>7 decimal digits</td></tr>
+        <tr><td>double</td><td>64 bits</td><td>15-16 decimal digits</td></tr>
+        <tr><td>decimal</td><td>128 bits</td><td>28-29 decimal digits</td></tr>
+        <tr><td>char</td><td>16 bits</td><td>Unicode character</td></tr>
+        <tr><td>bool</td><td>1 bit</td><td>true / false</td></tr>
+      </table>
+      <div class="tip-box">⚠️ <strong>long = 64 bits</strong> — very commonly tested!</div>
+    </div>
+
+    <div class="revision-card">
+      <h3>🔄 Value Types vs Reference Types</h3>
+      <table class="formula-table">
+        <tr><th>Value Types (Stack)</th><th>Reference Types (Heap)</th></tr>
+        <tr><td>int, long, float, double, decimal</td><td>class, string, object</td></tr>
+        <tr><td>bool, char, byte, short</td><td>interface, delegate</td></tr>
+        <tr><td>struct, enum</td><td>array (even int[])</td></tr>
+        <tr><td>DateTime (it's a struct!)</td><td>String (immutable reference type)</td></tr>
+      </table>
+      <div class="key-point"><strong>String and Object are reference types. DateTime and int are value types.</strong></div>
+    </div>
+
+    <div class="revision-card">
+      <h3>🏛️ OOP Concepts</h3>
+      <ul>
+        <li><strong>Inheritance:</strong> class Child : Parent { } — uses colon (:)</li>
+        <li><strong>Interface:</strong> class MyClass : IMyInterface { } — also uses colon (:)</li>
+        <li><strong>Multiple interfaces:</strong> class C : IA, IB { } — ALLOWED in C#</li>
+        <li><strong>Multiple class inheritance:</strong> NOT allowed in C#</li>
+        <li><strong>virtual:</strong> Can be overridden (optional). Cannot be static.</li>
+        <li><strong>abstract:</strong> MUST be overridden. Class cannot be instantiated.</li>
+        <li><strong>override:</strong> Must match name, return type, and parameters of virtual/abstract method.</li>
+        <li><strong>base:</strong> Access base class members. <strong>this:</strong> Access current class members.</li>
+        <li><strong>Constructor order:</strong> Base class constructor runs FIRST, then derived.</li>
+        <li><strong>is-a relationship:</strong> Inheritance (Dog is-a Animal)</li>
+        <li><strong>has-a relationship:</strong> Composition (Car has-a Engine)</li>
+      </ul>
+    </div>
+
+    <div class="revision-card">
+      <h3>🎯 Generics</h3>
+      <div class="code-block">
+<span class="cm">// Generic class with constraint</span>
+<span class="kw">class</span> MyClass&lt;T&gt; <span class="kw">where</span> T : SomeClass { }
+<span class="kw">class</span> MyClass&lt;T&gt; <span class="kw">where</span> T : <span class="kw">new</span>() { }  <span class="cm">// T must have parameterless constructor</span>
+<span class="kw">class</span> MyClass&lt;T&gt; <span class="kw">where</span> T : <span class="kw">struct</span> { }  <span class="cm">// T must be value type</span>
+
+<span class="cm">// Generic method</span>
+<span class="kw">public static void</span> Save&lt;T&gt;(T target) <span class="kw">where</span> T : Product, <span class="kw">new</span>() { }
+      </div>
+      <div class="key-point"><strong>Generic types CANNOT use arithmetic operators (+, -, *, /) unless constrained.</strong></div>
+      <div class="tip-box">⚠️ Events CANNOT be used to create generic types. Interfaces, Classes, Methods, Delegates CAN.</div>
+    </div>
+
+    <div class="revision-card">
+      <h3>📡 Delegates &amp; Events</h3>
+      <table class="formula-table">
+        <tr><th>Type</th><th>Parameters</th><th>Returns</th></tr>
+        <tr><td><strong>Action&lt;T&gt;</strong></td><td>T</td><td>void</td></tr>
+        <tr><td><strong>Action&lt;T1,T2&gt;</strong></td><td>T1, T2</td><td>void</td></tr>
+        <tr><td><strong>Func&lt;T,TResult&gt;</strong></td><td>T</td><td>TResult</td></tr>
+        <tr><td><strong>Func&lt;int,int&gt;</strong></td><td>int</td><td>int</td></tr>
+        <tr><td><strong>Predicate&lt;T&gt;</strong></td><td>T</td><td>bool</td></tr>
+      </table>
+      <ul>
+        <li><strong>Multicast delegate:</strong> += adds methods, -= removes. Called in ORDER of addition.</li>
+        <li><strong>Delegates run under:</strong> CALLER's permission</li>
+        <li><strong>Event args class:</strong> Must inherit from <strong>System.EventArgs</strong></li>
+        <li><strong>Lambda:</strong> x =&gt; x * x means "take x, return x squared"</li>
+      </ul>
+    </div>
+
+    <div class="revision-card">
+      <h3>📦 Collections</h3>
+      <table class="formula-table">
+        <tr><th>Collection</th><th>Type Safe?</th><th>Order</th><th>Use For</th></tr>
+        <tr><td><strong>List&lt;T&gt;</strong></td><td>✅ Yes</td><td>Insertion order</td><td>General purpose</td></tr>
+        <tr><td><strong>Queue&lt;T&gt;</strong></td><td>✅ Yes</td><td>FIFO</td><td>First-in-first-out</td></tr>
+        <tr><td><strong>Stack&lt;T&gt;</strong></td><td>✅ Yes</td><td>LIFO</td><td>Last-in-first-out</td></tr>
+        <tr><td><strong>Dictionary&lt;K,V&gt;</strong></td><td>✅ Yes</td><td>Key-based</td><td>Key-value pairs</td></tr>
+        <tr><td>ArrayList</td><td>❌ No</td><td>Insertion order</td><td>Legacy</td></tr>
+        <tr><td>Hashtable</td><td>❌ No</td><td>Key-based</td><td>Legacy</td></tr>
+      </table>
+      <div class="key-point"><strong>IEnumerable</strong> = foreach support. <strong>IDisposable</strong> = release resources. <strong>IComparable</strong> = sorting.</div>
+    </div>
+
+    <div class="revision-card">
+      <h3>⚠️ Exception Handling</h3>
+      <ul>
+        <li><strong>try</strong> MUST be followed by catch OR finally (or both)</li>
+        <li><strong>finally</strong> always executes — even if exception is thrown</li>
+        <li><strong>Multiple catch blocks</strong> are allowed for different exception types</li>
+        <li><strong>SecurityException</strong> — when permission is denied</li>
+        <li><strong>IOException</strong> — file I/O errors</li>
+        <li><strong>IndexOutOfRangeException</strong> — array index out of bounds</li>
+        <li>C# uses <strong>throw</strong> keyword (NOT 'throws' like Java)</li>
+        <li>Extra exception info stored in: <strong>Data</strong> property</li>
+      </ul>
+    </div>
+
+    <div class="revision-card">
+      <h3>🔧 Key Namespaces</h3>
+      <table class="formula-table">
+        <tr><th>Namespace</th><th>Contains</th></tr>
+        <tr><td>System</td><td>Basic types: Console, Math, String, Exception</td></tr>
+        <tr><td><strong>System.Diagnostics</strong></td><td>Debug, Trace, Process, EventLog</td></tr>
+        <tr><td>System.Collections.Generic</td><td>List&lt;T&gt;, Dictionary, Queue, Stack</td></tr>
+        <tr><td>System.IO</td><td>File, Stream, StreamReader, StreamWriter</td></tr>
+        <tr><td>System.Data</td><td>DataSet, DataTable, DataRow</td></tr>
+        <tr><td>System.Globalization</td><td>Culture-related information</td></tr>
+        <tr><td>System.Threading</td><td>Thread, Task, async/await</td></tr>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- PRACTICE TAB -->
+  <div class="tab-panel" id="tab-practice">
+    <div id="mcq-container"></div>
+  </div>
+
+  <!-- CHEAT SHEET TAB -->
+  <div class="tab-panel" id="tab-cheatsheet">
+    <div class="revision-card">
+      <h3>⚡ C# Quick Reference</h3>
+      <table class="formula-table">
+        <tr><th>Question</th><th>Answer</th></tr>
+        <tr><td>using directive purpose</td><td>Referencing namespaces</td></tr>
+        <tr><td>Interface implementation keyword</td><td>Colon (:)</td></tr>
+        <tr><td>CLR primary function</td><td>Compile MSIL to native code (JIT)</td></tr>
+        <tr><td>Automatic memory management</td><td>Garbage Collector</td></tr>
+        <tr><td>Default top-level class access</td><td>internal</td></tr>
+        <tr><td>Default class member access</td><td>private</td></tr>
+        <tr><td>long data type size</td><td>64 bits</td></tr>
+        <tr><td>Enum cannot use type</td><td>float (only integral types)</td></tr>
+        <tr><td>Constructor order</td><td>Base first, then Derived</td></tr>
+        <tr><td>base keyword</td><td>Access base class members</td></tr>
+        <tr><td>mybase keyword</td><td>Does NOT exist in C# (VB.NET only)</td></tr>
+        <tr><td>virtual method override</td><td>Optional</td></tr>
+        <tr><td>abstract method override</td><td>Mandatory</td></tr>
+        <tr><td>static method can be virtual?</td><td>NO</td></tr>
+        <tr><td>Multiple interface implementation</td><td>ALLOWED in C#</td></tr>
+        <tr><td>Multiple class inheritance</td><td>NOT allowed in C#</td></tr>
+        <tr><td>Instantiate abstract class</td><td>NOT possible</td></tr>
+        <tr><td>Instantiate interface</td><td>NOT possible</td></tr>
+        <tr><td>Type-safe collection</td><td>List&lt;T&gt;</td></tr>
+        <tr><td>FIFO collection</td><td>Queue&lt;T&gt;</td></tr>
+        <tr><td>LIFO collection</td><td>Stack&lt;T&gt;</td></tr>
+        <tr><td>Func&lt;int,int&gt;</td><td>Takes int, returns int</td></tr>
+        <tr><td>Action&lt;int&gt;</td><td>Takes int, returns void</td></tr>
+        <tr><td>Delegate permissions</td><td>Caller's permission</td></tr>
+        <tr><td>Event args base class</td><td>System.EventArgs</td></tr>
+        <tr><td>Multicast delegate order</td><td>Order of addition (+=)</td></tr>
+        <tr><td>GC auto-calls</td><td>Finalize()</td></tr>
+        <tr><td>Manual resource release</td><td>Dispose()</td></tr>
+        <tr><td>IEnumerable enables</td><td>foreach iteration</td></tr>
+        <tr><td>IDisposable enables</td><td>Resource release</td></tr>
+        <tr><td>Permission denied exception</td><td>SecurityException</td></tr>
+        <tr><td>File sharing while writing</td><td>FileShare.Read</td></tr>
+        <tr><td>Hashing</td><td>Variable length → fixed size output</td></tr>
+        <tr><td>try block must have</td><td>catch OR finally (or both)</td></tr>
+        <tr><td>String is reference type?</td><td>YES</td></tr>
+        <tr><td>DateTime is value type?</td><td>YES (it's a struct)</td></tr>
+        <tr><td>Debugging namespace</td><td>System.Diagnostics</td></tr>
+        <tr><td>Culture namespace</td><td>System.Globalization</td></tr>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<script src="../js/app.js"></script>
+<script src="../data/csharp-questions.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    initMCQ(allCsharpFinal3, 'mcq-container');
+  });
+</script>
+
+<!-- Floating Controls -->
+<div class="font-controls">
+  <button class="font-btn" onclick="setFontSize(currentFontSize+2)" title="Increase font size">A+</button>
+  <button class="font-btn" id="darkModeBtn" onclick="toggleDarkMode()" title="Toggle Dark Mode" style="font-size:1.2rem">🌙</button>
+  <button class="font-btn" onclick="setFontSize(currentFontSize-2)" title="Decrease font size">A-</button>
+</div>
+
+</body>
+</html>

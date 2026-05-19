@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L1 MCQ Preparation Platform – Capgemini</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ---- Progress Overview ---- */
+    .progress-overview {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.75rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+    .progress-overview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .progress-overview-header h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--neutral);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 0;
+    }
+    .reset-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      background: var(--danger-light);
+      color: var(--danger);
+      border: 1.5px solid var(--danger);
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: var(--font);
+    }
+    .reset-btn:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+    .topic-progress-list { display: flex; flex-direction: column; gap: 0.85rem; }
+    .topic-progress-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .tp-name {
+      min-width: 190px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+    .tp-bar {
+      flex: 1;
+      height: 9px;
+      background: var(--border);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .tp-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #60a5fa);
+      border-radius: 5px;
+      transition: width 0.6s ease;
+    }
+    .tp-fill.done { background: linear-gradient(90deg, var(--success), #4ade80); }
+    .tp-stats {
+      min-width: 90px;
+      text-align: right;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .tp-stats.done { color: var(--success); }
+    .tp-reset-btn {
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--card-bg);
+      color: var(--neutral);
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      padding: 0;
+      font-weight: 700;
+    }
+    .tp-reset-btn:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+      background: var(--danger-light);
+      transform: rotate(-30deg);
+    }
+    .overall-score {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .overall-score .os-label { font-size: 0.9rem; font-weight: 700; color: var(--dark); }
+    .overall-score .os-val { font-size: 1.1rem; font-weight: 800; color: var(--primary); }
+
+    /* ---- Confirm Modal ---- */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 2rem;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    .modal-box .modal-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+    .modal-box h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .modal-box p { font-size: 0.9rem; color: var(--neutral); margin-bottom: 1.5rem; }
+    .modal-btns { display: flex; gap: 0.75rem; justify-content: center; }
+
+    /* ---- Exam info banner ---- */
+    .exam-info-banner {
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 1.25rem 1.75rem;
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .exam-info-banner .eib-icon { font-size: 2rem; }
+    .exam-info-banner h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .exam-info-banner p { font-size: 0.88rem; opacity: 0.9; }
+  </style>
+</head>
+<body>
+
+<!-- RESET CONFIRM MODAL -->
+<div class="modal-overlay" id="resetModal">
+  <div class="modal-box">
+    <div class="modal-icon">⚠️</div>
+    <h3>Reset All Progress?</h3>
+    <p>This will clear your scores and progress for ALL topics. You can start fresh. This cannot be undone.</p>
+    <div class="modal-btns">
+      <button class="btn btn-danger" onclick="confirmReset()">🗑️ Yes, Reset All</button>
+      <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="site-logo">
+      <span class="logo-icon">🎯</span>
+      <span>L1 Prep Platform</span>
+    </a>
+    <nav class="header-nav">
+      <a href="index.html" class="active">🏠 Home</a>
+      <a href="topics/linq-ef.html">LINQ &amp; EF</a>
+      <a href="topics/adonet.html">ADO.NET</a>
+      <a href="topics/csharp.html">C#/.NET</a>
+      <a href="topics/aspnet.html">ASP.NET</a>
+      <a href="topics/javascript.html">JS/jQuery</a>
+      <a href="topics/sql.html">SQL</a>
+      <a href="topics/angular.html">Angular</a>
+      <a href="topics/testing.html">Testing</a>
+      <a href="topics/code-mcq.html">Code MCQs</a>
+      <a href="topics/pattern-mcq.html">Pattern MCQs</a>
+    </nav>
+  </div>
+</header>
+
+<main class="main-container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-title">🎯 L1 MCQ Preparation Platform</div>
+    <div class="hero-subtitle">Capgemini L1 Exam — Complete Practice with Explanations</div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="num">1043</span>
+        <span class="lbl">MCQ Questions</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">8</span>
+        <span class="lbl">Topics Covered</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">100%</span>
+        <span class="lbl">With Explanations</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">Real</span>
+        <span class="lbl">Exam Questions</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXAM INFO BANNER -->
+  <div class="exam-info-banner">
+    <div class="eib-icon">⚡</div>
+    <div>
+      <h3>Exam Tomorrow? You're in the right place!</h3>
+      <p>1043 questions — real Capgemini L1 test dumps + advanced code-based MCQs + 479 pattern questions. Each answer has a full explanation. Practice topic by topic for maximum preparation.</p>
+    </div>
+  </div>
+
+  <!-- PROGRESS OVERVIEW -->
+  <div class="progress-overview">
+    <div class="progress-overview-header">
+      <h3>📊 Your Progress</h3>
+      <button class="reset-btn" onclick="openModal()">🔄 Reset Progress</button>
+    </div>
+    <div class="topic-progress-list" id="progressList">
+      <!-- Rendered by JS -->
+    </div>
+    <div class="overall-score">
+      <span class="os-label">Overall Progress</span>
+      <span class="os-val" id="overallScore">0 / 301 questions attempted</span>
+    </div>
+  </div>
+
+  <!-- TOPICS GRID -->
+  <div class="section-title">📚 Topics</div>
+  <div class="topics-grid">
+
+    <a href="topics/linq-ef.html" class="topic-card" style="--card-accent:#2563eb">
+      <div class="card-icon">🔗</div>
+      <div class="card-title">LINQ &amp; Entity Framework</div>
+      <div class="card-desc">LINQ operators, EF approaches (Code First, Model First, DB First), DbContext, lazy loading, complex types</div>
+      <div class="card-meta">
+        <span class="badge badge-blue">25 Questions</span>
+        <span class="badge badge-green">High Priority</span>
+      </div>
+    </a>
+
+    <a href="topics/adonet.html" class="topic-card" style="--card-accent:#16a34a">
+      <div class="card-icon">🗄️</div>
+      <div class="card-title">ADO.NET</div>
+      <div class="card-desc">DataSet, DataReader, DataAdapter, CommandBuilder, Connection Pooling, Transactions, Disconnected Architecture</div>
+      <div class="card-meta">
+        <span class="badge badge-blue">60 Questions</span>
+        <span class="badge badge-green">High Priority</span>
+      </div>
+    </a>
+
+    <a href="topics/csharp.html" class="topic-card" style="--card-accent:#7c3aed">
+      <div class="card-icon">⚙️</div>
+      <div class="card-title">C# / .NET Fundamentals</div>
+      <div class="card-desc">CLR, Generics, Delegates, Events, Collections, OOP, Exception Handling, Serialization, Async/Await</div>
+      <div class="card-meta">
+        <span class="badge badge-blue">84 Questions</span>
+        <span class="badge badge-orange">Very Important</span>
+      </div>
+    </a>
+
+    <a href="topics/aspnet.html" class="topic-card" style="--card-accent:#d97706">
+      <div class="card-icon">🌐</div>
+      <div class="card-title">ASP.NET MVC &amp; Web</div>
+      <div class="card-desc">MVC pattern, Routing, Controllers, Views, Web API, Session, Cookies, Validation, Authentication, WCF</div>
+      <div class="card-meta">
+        <span class="badge badge-blue">70 Questions</span>
+        <span class="badge badge-orange">Very Important</span>
+      </div>
+    </a>
+
+    <a href="topics/javascript.html" class="topic-card" style="--card-accent:#f59e0b">
+      <div class="card-icon">📜</div>
+      <div class="card-title">JavaScript &amp; jQuery</div>
+      <div class="card-desc">JS fundamentals, DOM, events, jQuery selectors, AJAX, Bootstrap, TypeScript basics</div>
+      <div class="card-meta">
+        <span class="badge badge-blue">31 Questions</span>
+        <span class="badge badge-blue">Important</span>
+      </div>
+    </a>
+
+    <a href="topics/sql.html" class="topic-card" style="--card-accent:#dc2626">
+      <div class="card-icon">🗃️</div>
+      <div class="card-title">SQL Server</div>
+      <div class="card-desc">Joins, Transactions, Triggers, Indexes, Stored Procedures, GROUP BY, Primary/Foreign Keys</div>
+      <div class="card-meta">
+        <span class="badge badge-blue">23 Questions</span>
+        <span class="badge badge-blue">Important</span>
+      </div>
+    </a>
+
+    <a href="topics/angular.html" class="topic-card" style="--card-accent:#e11d48">
+      <div class="card-icon">🅰️</div>
+      <div class="card-title">Angular &amp; TypeScript</div>
+      <div class="card-desc">Components, Directives, Lifecycle Hooks, Data Binding, Services, Routing, Observables</div>
+      <div class="card-meta">
+        <span class="badge badge-blue">30 Questions</span>
+        <span class="badge badge-blue">Important</span>
+      </div>
+    </a>
+
+    <a href="topics/testing.html" class="topic-card" style="--card-accent:#0891b2">
+      <div class="card-icon">🧪</div>
+      <div class="card-title">Testing (TDD, Selenium, BDD)</div>
+      <div class="card-desc">TDD cycle, Selenium WebDriver, BDD/Gherkin, Acceptance TDD, Testing principles</div>
+      <div class="card-meta">
+        <span class="badge badge-blue">20 Questions</span>
+        <span class="badge badge-blue">Important</span>
+      </div>
+    </a>
+
+    <a href="topics/code-mcq.html" class="topic-card" style="--card-accent:#0f172a">
+      <div class="card-icon">💻</div>
+      <div class="card-title">Code-Based MCQs</div>
+      <div class="card-desc">Output prediction, OOPs traps, Inheritance, Polymorphism, Strings, Collections, LINQ, Generics, SQL, Web API, EF, DI</div>
+      <div class="card-meta">
+        <span class="badge badge-blue">221 Questions</span>
+        <span class="badge badge-red">Advanced</span>
+      </div>
+    </a>
+
+    <a href="topics/pattern-mcq.html" class="topic-card" style="--card-accent:#312e81">
+      <div class="card-icon">🧩</div>
+      <div class="card-title">Pattern MCQs — Complete Set</div>
+      <div class="card-desc">1043 questions — OOPs, Strings, Arrays, Collections, LINQ, Generics, Async, SQL, Web API, EF, DI, Design Patterns, Threading, Records</div>
+      <div class="card-meta">
+        <span class="badge badge-blue">479 Questions</span>
+        <span class="badge badge-red">Full Coverage</span>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- QUICK ACTIONS -->
+  <div class="section-title">⚡ Quick Actions</div>
+  <div class="quick-actions">
+    <a href="topics/csharp.html" class="action-btn primary-action">
+      <span class="btn-icon">▶️</span>
+      <span>Start Practice</span>
+    </a>
+    <a href="topics/linq-ef.html" class="action-btn">
+      <span class="btn-icon">🔗</span>
+      <span>LINQ &amp; EF</span>
+    </a>
+    <a href="topics/adonet.html" class="action-btn">
+      <span class="btn-icon">🗄️</span>
+      <span>ADO.NET</span>
+    </a>
+    <a href="topics/csharp.html" class="action-btn">
+      <span class="btn-icon">⚙️</span>
+      <span>C# / .NET</span>
+    </a>
+    <a href="topics/aspnet.html" class="action-btn">
+      <span class="btn-icon">🌐</span>
+      <span>ASP.NET</span>
+    </a>
+    <a href="topics/testing.html" class="action-btn">
+      <span class="btn-icon">🧪</span>
+      <span>Testing</span>
+    </a>
+  </div>
+
+  <!-- HOW TO USE -->
+  <div class="revision-card">
+    <h3>📋 How to Use This Platform</h3>
+    <ul>
+      <li><strong>Step 1:</strong> Click any topic card above to open that topic's page.</li>
+      <li><strong>Step 2:</strong> Read the <em>Quick Revision</em> tab first — key concepts, formulas, and shortcuts.</li>
+      <li><strong>Step 3:</strong> Switch to the <em>Practice MCQs</em> tab and attempt questions one by one.</li>
+      <li><strong>Step 4:</strong> Click an option — instantly see correct/wrong with full explanation.</li>
+      <li><strong>Step 5:</strong> After finishing, click <em>Finish &amp; See Results</em> to see your score and review all answers.</li>
+      <li><strong>Step 6:</strong> Come back to this page — your progress is saved automatically.</li>
+      <li><strong>Reset:</strong> Use the <em>Reset Progress</em> button above to start fresh anytime.</li>
+      <li><strong>Tip:</strong> Focus on ADO.NET (60Q), C# (67Q), and ASP.NET (60Q) first — they carry the most weight.</li>
+    </ul>
+  </div>
+
+</main>
+
+<script src="js/app.js"></script>
+<script>
+// ============================================================
+// Progress Tracking — uses localStorage
+// ============================================================
+
+const TOPICS = [
+  { key: 'linq-ef',   name: '🔗 LINQ & Entity Framework', total: 25,  url: 'topics/linq-ef.html' },
+  { key: 'adonet',    name: '🗄️ ADO.NET',                  total: 60,  url: 'topics/adonet.html' },
+  { key: 'csharp',    name: '⚙️ C# / .NET Fundamentals',   total: 84,  url: 'topics/csharp.html' },
+  { key: 'aspnet',    name: '🌐 ASP.NET MVC & Web',         total: 70,  url: 'topics/aspnet.html' },
+  { key: 'js',        name: '📜 JavaScript & jQuery',       total: 31,  url: 'topics/javascript.html' },
+  { key: 'sql',       name: '🗃️ SQL Server',                total: 23,  url: 'topics/sql.html' },
+  { key: 'angular',   name: '🅰️ Angular & TypeScript',      total: 30,  url: 'topics/angular.html' },
+  { key: 'testing',   name: '🧪 Testing',                   total: 20,  url: 'topics/testing.html' },
+  { key: 'code-mcq',  name: '💻 Code-Based MCQs',           total: 221, url: 'topics/code-mcq.html' },
+  { key: 'pattern-mcq', name: '🧩 Pattern MCQs',               total: 479, url: 'topics/pattern-mcq.html' },
+];
+
+const TOTAL_ALL = 1043;
+
+function getProgress(key) {
+  try {
+    const data = JSON.parse(localStorage.getItem('l1_progress_' + key) || 'null');
+    if (!data) return { attempted: 0, correct: 0, total: 0 };
+    return data;
+  } catch { return { attempted: 0, correct: 0, total: 0 }; }
+}
+
+function renderProgress() {
+  const list = document.getElementById('progressList');
+  let totalAttempted = 0;
+  let totalCorrect = 0;
+
+  list.innerHTML = TOPICS.map(t => {
+    const p = getProgress(t.key);
+    const attempted = p.attempted || 0;
+    const correct = p.correct || 0;
+    const pct = t.total > 0 ? Math.round((attempted / t.total) * 100) : 0;
+    const isDone = attempted >= t.total;
+    totalAttempted += attempted;
+    totalCorrect += correct;
+
+    return `
+      <div class="topic-progress-item">
+        <a href="${t.url}" class="tp-name" style="text-decoration:none;color:inherit;flex:0 0 auto;min-width:190px">${t.name}</a>
+        <div class="tp-bar">
+          <div class="tp-fill ${isDone ? 'done' : ''}" style="width:${pct}%"></div>
+        </div>
+        <span class="tp-stats ${isDone ? 'done' : ''}">
+          ${attempted}/${t.total} ${isDone ? '✅' : `(${pct}%)`}
+        </span>
+        <button class="tp-reset-btn" onclick="resetTopic('${t.key}')" title="Reset ${t.name} progress">↺</button>
+      </div>
+    `;
+  }).join('');
+
+  const overallPct = Math.round((totalAttempted / TOTAL_ALL) * 100);
+  document.getElementById('overallScore').textContent =
+    `${totalAttempted} / ${TOTAL_ALL} attempted  •  ${totalCorrect} correct  •  ${overallPct}% done`;
+}
+
+// ---- RESET SINGLE TOPIC ----
+function resetTopic(key) {
+  const topic = TOPICS.find(t => t.key === key);
+  const name = topic ? topic.name : key;
+  if (!confirm(`Reset progress for "${name}"?\n\nThis will clear your answers and score for this topic only.`)) return;
+  // Clear both state and progress
+  localStorage.removeItem('l1_state_' + key);
+  localStorage.removeItem('l1_progress_' + key);
+  renderProgress();
+  // Show feedback
+  const btn = event.target;
+  const orig = btn.textContent;
+  btn.textContent = '✅';
+  btn.style.color = 'var(--success)';
+  setTimeout(() => { btn.textContent = orig; btn.style.color = ''; }, 1500);
+}
+  document.getElementById('resetModal').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('resetModal').classList.remove('open');
+}
+function confirmReset() {
+  TOPICS.forEach(t => {
+    localStorage.removeItem('l1_progress_' + t.key);
+    localStorage.removeItem('l1_state_' + t.key);
+  });
+  closeModal();
+  renderProgress();
+  // Show brief success message
+  const btn = document.querySelector('.reset-btn');
+  const orig = btn.innerHTML;
+  btn.innerHTML = '✅ Progress Reset!';
+  btn.style.background = 'var(--success)';
+  btn.style.color = '#fff';
+  btn.style.borderColor = 'var(--success)';
+  setTimeout(() => {
+    btn.innerHTML = orig;
+    btn.style.background = '';
+    btn.style.color = '';
+    btn.style.borderColor = '';
+  }, 2000);
+}
+
+// Close modal on overlay click
+document.getElementById('resetModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// Init
+renderProgress();
+</script>
+
+<!-- Floating Controls -->
+<div class="font-controls">
+  <button class="font-btn" onclick="setFontSize(currentFontSize+2)" title="Increase font size">A+</button>
+  <button class="font-btn" id="darkModeBtn" onclick="toggleDarkMode()" title="Toggle Dark Mode" style="font-size:1.2rem">🌙</button>
+  <button class="font-btn" onclick="setFontSize(currentFontSize-2)" title="Decrease font size">A-</button>
+</div>
+
+</body>
+</html>

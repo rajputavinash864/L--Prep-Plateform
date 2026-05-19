@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASP.NET MVC & Web – L1 Prep</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="site-logo"><span class="logo-icon">🎯</span><span>L1 Prep Platform</span></a>
+    <nav class="header-nav">
+      <a href="../index.html">🏠 Home</a>
+      <a href="linq-ef.html">LINQ &amp; EF</a>
+      <a href="adonet.html">ADO.NET</a>
+      <a href="csharp.html">C#/.NET</a>
+      <a href="aspnet.html" class="active">ASP.NET</a>
+      <a href="javascript.html">JS/jQuery</a>
+      <a href="sql.html">SQL</a>
+      <a href="angular.html">Angular</a>
+      <a href="testing.html">Testing</a>
+      <a href="code-mcq.html">Code MCQs</a>
+      <a href="pattern-mcq.html">Pattern MCQs</a>
+    </nav>
+  </div>
+</header>
+<main class="main-container">
+  <div class="topic-header">
+    <div class="topic-breadcrumb"><a href="../index.html">Home</a> › ASP.NET MVC &amp; Web</div>
+    <h1>🌐 ASP.NET MVC &amp; Web</h1>
+    <p>MVC pattern, Routing, Controllers, Views, Web API, Session, Cookies, Validation, Authentication — all from real exam questions.</p>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab-revision">📖 Quick Revision</button>
+    <button class="tab-btn" data-tab="tab-practice">🎯 Practice MCQs</button>
+    <button class="tab-btn" data-tab="tab-cheatsheet">📋 Cheat Sheet</button>
+  </div>
+  <div class="tab-panel active" id="tab-revision">
+    <div class="revision-card">
+      <h3>🏗️ ASP.NET MVC Structure</h3>
+      <table class="formula-table">
+        <tr><th>Folder</th><th>Contains</th></tr>
+        <tr><td><strong>Models</strong></td><td>Data classes, ViewModels, business logic</td></tr>
+        <tr><td><strong>Views</strong></td><td>.cshtml Razor view files</td></tr>
+        <tr><td><strong>Controllers</strong></td><td>Controller classes with action methods</td></tr>
+        <tr><td><strong>Content</strong></td><td>CSS, images, static files</td></tr>
+        <tr><td><strong>Scripts</strong></td><td>JavaScript files</td></tr>
+        <tr><td><strong>App_Start</strong></td><td>RouteConfig, FilterConfig, BundleConfig</td></tr>
+      </table>
+      <div class="key-point"><strong>View convention:</strong> return View() → /Views/{ControllerName}/{ActionName}.cshtml</div>
+    </div>
+    <div class="revision-card">
+      <h3>⚡ Key ASP.NET Facts</h3>
+      <ul>
+        <li><strong>Server.Execute()</strong> = transfer and RETURN. <strong>Server.Transfer()</strong> = transfer, no return. <strong>Response.Redirect()</strong> = new browser request.</li>
+        <li><strong>Session.Abandon()</strong> = kill session. <strong>Session.Clear()</strong> = clear values, keep session.</li>
+        <li><strong>RegularExpressionValidator</strong> = validate format (alphabets, email, etc.)</li>
+        <li><strong>OutputCache</strong> in MVC = [OutputCache(Duration=60)] attribute on action method</li>
+        <li><strong>Code First</strong> = write C# classes → EF creates DB</li>
+        <li><strong>Delete cookie</strong> = set Expires = DateTime.Now.AddDays(-1)</li>
+        <li><strong>live() and die()</strong> removed in jQuery 1.9 — use on() and off()</li>
+        <li><strong>Global.asax</strong> inherits from HttpApplication</li>
+        <li><strong>Server.GetLastError()</strong> = get unhandled exception in Application_Error</li>
+        <li><strong>FormsAuthentication.SetAuthCookie()</strong> = register auth cookie after login</li>
+        <li><strong>Web farm session</strong> = use State Server or SQL Server session</li>
+        <li><strong>IHttpHandler.ProcessRequest(HttpContext)</strong> = custom handler method</li>
+        <li><strong>SqlPageStatePersister</strong> = store ViewState in SQL Server</li>
+        <li><strong>ASP.NET runs inside IIS</strong> worker process (w3wp.exe)</li>
+        <li><strong>.aspx output</strong> = HTML (server processes, browser gets HTML)</li>
+      </ul>
+    </div>
+    <div class="revision-card">
+      <h3>✅ ASP.NET Validation Controls</h3>
+      <table class="formula-table">
+        <tr><th>Control</th><th>Purpose</th></tr>
+        <tr><td>RequiredFieldValidator</td><td>Field must not be empty</td></tr>
+        <tr><td>CompareValidator</td><td>Compare two fields or against a value</td></tr>
+        <tr><td>RangeValidator</td><td>Value must be within a range</td></tr>
+        <tr><td><strong>RegularExpressionValidator</strong></td><td>Value must match a regex pattern (alphabets, email)</td></tr>
+        <tr><td>CustomValidator</td><td>Custom server/client-side validation logic</td></tr>
+        <tr><td>ValidationSummary</td><td>Displays all validation errors in one place</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="tab-panel" id="tab-practice">
+    <div id="mcq-container"></div>
+  </div>
+  <div class="tab-panel" id="tab-cheatsheet">
+    <div class="revision-card">
+      <h3>⚡ ASP.NET Quick Reference</h3>
+      <table class="formula-table">
+        <tr><th>Question</th><th>Answer</th></tr>
+        <tr><td>Transfer and return</td><td>Server.Execute()</td></tr>
+        <tr><td>Kill session</td><td>Session.Abandon()</td></tr>
+        <tr><td>Validate alphabets only</td><td>RegularExpressionValidator</td></tr>
+        <tr><td>Register custom control</td><td>@Register directive</td></tr>
+        <tr><td>Static files folder in MVC</td><td>Content</td></tr>
+        <tr><td>MVC namespace for AjaxHelper</td><td>System.Web.Mvc.Ajax</td></tr>
+        <tr><td>EF Code First in MVC</td><td>Write C# classes → EF creates DB</td></tr>
+        <tr><td>Delete cookie</td><td>Set Expires = DateTime.Now.AddDays(-1)</td></tr>
+        <tr><td>live() and die() in jQuery 1.9</td><td>REMOVED — use on() and off()</td></tr>
+        <tr><td>Global.asax base class</td><td>HttpApplication</td></tr>
+        <tr><td>Get unhandled exception</td><td>Server.GetLastError()</td></tr>
+        <tr><td>Auth cookie after login</td><td>FormsAuthentication.SetAuthCookie()</td></tr>
+        <tr><td>Web farm session</td><td>State Server</td></tr>
+        <tr><td>Custom handler parameter</td><td>HttpContext</td></tr>
+        <tr><td>ViewState in SQL Server</td><td>SqlPageStatePersister</td></tr>
+        <tr><td>ASP.NET runs inside</td><td>IIS (w3wp.exe)</td></tr>
+        <tr><td>.aspx output format</td><td>HTML</td></tr>
+        <tr><td>MVC result not valid</td><td>HTMLResult (doesn't exist)</td></tr>
+        <tr><td>jQuery class selector</td><td>$('.className')</td></tr>
+        <tr><td>detach() vs remove()</td><td>detach() keeps jQuery data, remove() destroys it</td></tr>
+        <tr><td>Deny anonymous users</td><td>Web.config: deny users="?"</td></tr>
+        <tr><td>word wrap CSS</td><td>word-wrap: break-word</td></tr>
+        <tr><td>Assembly vs Namespace</td><td>Assembly=physical(.dll), Namespace=logical grouping</td></tr>
+      </table>
+    </div>
+  </div>
+</main>
+<script src="../js/app.js"></script>
+<script src="../data/aspnet-questions.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => { initMCQ(allAspnetFinal5, 'mcq-container'); });
+</script>
+
+<!-- Floating Controls -->
+<div class="font-controls">
+  <button class="font-btn" onclick="setFontSize(currentFontSize+2)" title="Increase font size">A+</button>
+  <button class="font-btn" id="darkModeBtn" onclick="toggleDarkMode()" title="Toggle Dark Mode" style="font-size:1.2rem">🌙</button>
+  <button class="font-btn" onclick="setFontSize(currentFontSize-2)" title="Decrease font size">A-</button>
+</div>
+
+</body>
+</html>

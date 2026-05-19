@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pattern MCQs (479 Qs) – L1 Prep</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="site-logo"><span class="logo-icon">🎯</span><span>L1 Prep Platform</span></a>
+    <nav class="header-nav">
+      <a href="../index.html">🏠 Home</a>
+      <a href="linq-ef.html">LINQ &amp; EF</a>
+      <a href="adonet.html">ADO.NET</a>
+      <a href="csharp.html">C#/.NET</a>
+      <a href="aspnet.html">ASP.NET</a>
+      <a href="javascript.html">JS/jQuery</a>
+      <a href="sql.html">SQL</a>
+      <a href="angular.html">Angular</a>
+      <a href="testing.html">Testing</a>
+      <a href="code-mcq.html">Code MCQs</a>
+      <a href="pattern-mcq.html" class="active">Pattern MCQs</a>
+    </nav>
+  </div>
+</header>
+<main class="main-container">
+  <div class="topic-header" style="background: linear-gradient(135deg, #0f172a 0%, #312e81 100%);">
+    <div class="topic-breadcrumb"><a href="../index.html">Home</a> › Pattern MCQs</div>
+    <h1>🧩 Pattern MCQs — Complete Set</h1>
+    <p>479 questions from new-PatternQuestions.txt — OOPs, Inheritance, Polymorphism, Strings, Arrays, Collections, LINQ, Generics, Async, SQL, Web API, EF, DI, Design Patterns and more.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab-tips">📖 Quick Tips</button>
+    <button class="tab-btn" data-tab="tab-practice">🎯 Practice MCQs (479 Qs)</button>
+  </div>
+
+  <div class="tab-panel active" id="tab-tips">
+    <div class="revision-card">
+      <h3>🔑 Top Interview Traps — Must Know</h3>
+      <table class="formula-table">
+        <tr><th>Concept</th><th>Key Rule</th></tr>
+        <tr><td>Constructor order</td><td>Base → Derived (always)</td></tr>
+        <tr><td>virtual + override</td><td>Polymorphic — actual type decides</td></tr>
+        <tr><td>new (method hiding)</td><td>NOT polymorphic — declared type decides</td></tr>
+        <tr><td>static method</td><td>NEVER polymorphic</td></tr>
+        <tr><td>sealed override</td><td>Cannot be overridden further</td></tr>
+        <tr><td>String immutability</td><td>All methods return new string — assign back!</td></tr>
+        <tr><td>Array = reference type</td><td>b = a copies reference, not data</td></tr>
+        <tr><td>Struct = value type</td><td>p2 = p1 copies value — independent</td></tr>
+        <tr><td>x++ vs ++x</td><td>x++ returns then increments; ++x increments then returns</td></tr>
+        <tr><td>LINQ deferred</td><td>Executes at ToList/foreach/Count etc.</td></tr>
+        <tr><td>out parameter</td><td>MUST be assigned inside method</td></tr>
+        <tr><td>finally</td><td>Always runs, even with return/exception</td></tr>
+        <tr><td>static constructor</td><td>Runs once per type, before first use</td></tr>
+        <tr><td>byte overflow (unchecked)</td><td>Wraps around: 250+10=4</td></tr>
+        <tr><td>double/0</td><td>Returns Infinity (not exception)</td></tr>
+        <tr><td>int/0</td><td>Throws DivideByZeroException</td></tr>
+        <tr><td>Boxing</td><td>Copies value — changing original doesn't affect boxed copy</td></tr>
+        <tr><td>Nullable arithmetic</td><td>Any operation with null = null</td></tr>
+        <tr><td>Record equality</td><td>Value equality by default (unlike class)</td></tr>
+        <tr><td>Closure trap</td><td>All lambdas share same loop variable — use local copy</td></tr>
+        <tr><td>Task.WhenAll exceptions</td><td>Collected into AggregateException</td></tr>
+        <tr><td>EF Include()</td><td>Required for related data — forgetting = null/empty</td></tr>
+        <tr><td>DI lifetimes</td><td>Singleton > Scoped > Transient</td></tr>
+        <tr><td>String concat in loop</td><td>Use StringBuilder — string += creates new object each time</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tab-practice">
+    <div id="mcq-container"></div>
+  </div>
+</main>
+
+<script src="../js/app.js"></script>
+<script src="../data/pattern-questions.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    initMCQ(allPatternQuestions, 'mcq-container');
+  });
+</script>
+
+<!-- Floating Controls -->
+<div class="font-controls">
+  <button class="font-btn" onclick="setFontSize(currentFontSize+2)" title="Increase font size">A+</button>
+  <button class="font-btn" id="darkModeBtn" onclick="toggleDarkMode()" title="Toggle Dark Mode" style="font-size:1.2rem">🌙</button>
+  <button class="font-btn" onclick="setFontSize(currentFontSize-2)" title="Decrease font size">A-</button>
+</div>
+
+</body>
+</html>

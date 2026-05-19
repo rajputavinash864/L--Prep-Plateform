@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQL Server – L1 Prep</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="site-logo"><span class="logo-icon">🎯</span><span>L1 Prep Platform</span></a>
+    <nav class="header-nav">
+      <a href="../index.html">🏠 Home</a>
+      <a href="linq-ef.html">LINQ &amp; EF</a>
+      <a href="adonet.html">ADO.NET</a>
+      <a href="csharp.html">C#/.NET</a>
+      <a href="aspnet.html">ASP.NET</a>
+      <a href="javascript.html">JS/jQuery</a>
+      <a href="sql.html" class="active">SQL</a>
+      <a href="angular.html">Angular</a>
+      <a href="testing.html">Testing</a>
+      <a href="code-mcq.html">Code MCQs</a>
+      <a href="pattern-mcq.html">Pattern MCQs</a>
+    </nav>
+  </div>
+</header>
+<main class="main-container">
+  <div class="topic-header">
+    <div class="topic-breadcrumb"><a href="../index.html">Home</a> › SQL Server</div>
+    <h1>🗃️ SQL Server</h1>
+    <p>Joins, Transactions, Triggers, Indexes, GROUP BY, Primary/Foreign Keys — all from real exam questions.</p>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab-revision">📖 Quick Revision</button>
+    <button class="tab-btn" data-tab="tab-practice">🎯 Practice MCQs</button>
+    <button class="tab-btn" data-tab="tab-cheatsheet">📋 Cheat Sheet</button>
+  </div>
+  <div class="tab-panel active" id="tab-revision">
+    <div class="revision-card">
+      <h3>🔑 Key SQL Constraints</h3>
+      <table class="formula-table">
+        <tr><th>Constraint</th><th>NULL allowed?</th><th>Unique?</th><th>Index created</th></tr>
+        <tr><td><strong>PRIMARY KEY</strong></td><td>❌ No</td><td>✅ Yes</td><td>Unique Clustered (default)</td></tr>
+        <tr><td><strong>UNIQUE</strong></td><td>✅ One NULL</td><td>✅ Yes</td><td>Unique Non-Clustered (default)</td></tr>
+        <tr><td><strong>FOREIGN KEY</strong></td><td>✅ Yes</td><td>❌ No</td><td>None (optional)</td></tr>
+        <tr><td><strong>CHECK</strong></td><td>✅ Yes</td><td>❌ No</td><td>None</td></tr>
+        <tr><td><strong>NOT NULL</strong></td><td>❌ No</td><td>❌ No</td><td>None</td></tr>
+      </table>
+      <div class="key-point"><strong>PRIMARY KEY = NOT NULL + UNIQUE. UNIQUE allows ONE null. PRIMARY KEY creates clustered index by default.</strong></div>
+    </div>
+    <div class="revision-card">
+      <h3>🔄 SQL Transaction Commands</h3>
+      <table class="formula-table">
+        <tr><th>Command</th><th>Purpose</th></tr>
+        <tr><td><strong>BEGIN TRANSACTION</strong></td><td>Initiates/starts the transaction</td></tr>
+        <tr><td><strong>COMMIT</strong></td><td>Saves/completes the transaction permanently</td></tr>
+        <tr><td><strong>ROLLBACK</strong></td><td>Reverses/undoes the entire transaction</td></tr>
+        <tr><td><strong>SAVE TRANSACTION</strong></td><td>Creates a savepoint to roll back a PORTION</td></tr>
+      </table>
+      <div class="code-block">
+BEGIN TRANSACTION
+  UPDATE Accounts SET Balance = Balance - 100 WHERE ID = 1
+  UPDATE Accounts SET Balance = Balance + 100 WHERE ID = 2
+  IF @@ERROR != 0
+    ROLLBACK
+  ELSE
+    COMMIT
+      </div>
+    </div>
+    <div class="revision-card">
+      <h3>📊 SQL Joins</h3>
+      <table class="formula-table">
+        <tr><th>Join Type</th><th>Returns</th></tr>
+        <tr><td><strong>INNER JOIN</strong></td><td>Only matching rows from both tables</td></tr>
+        <tr><td><strong>LEFT OUTER JOIN</strong></td><td>All rows from LEFT + matching from RIGHT (NULL for no match)</td></tr>
+        <tr><td><strong>RIGHT OUTER JOIN</strong></td><td>All rows from RIGHT + matching from LEFT (NULL for no match)</td></tr>
+        <tr><td><strong>FULL OUTER JOIN</strong></td><td>All rows from both tables</td></tr>
+        <tr><td><strong>CROSS JOIN</strong></td><td>Cartesian product (every row × every row)</td></tr>
+      </table>
+      <div class="tip-box">⚠️ RIGHT OUTER JOIN + WHERE on left table = effectively INNER JOIN (WHERE filters out NULLs).</div>
+    </div>
+    <div class="revision-card">
+      <h3>⚡ Key SQL Facts</h3>
+      <ul>
+        <li><strong>GROUP BY rule:</strong> Every non-aggregate column in SELECT must be in GROUP BY</li>
+        <li><strong>HAVING:</strong> Filters groups (like WHERE but for aggregates)</li>
+        <li><strong>Trigger fires:</strong> ONCE per statement (not per row). inserted/deleted tables have all affected rows</li>
+        <li><strong>INSERT INTO ... SELECT:</strong> Valid SQL — inserts rows from SELECT into target table</li>
+        <li><strong>ERROR_NUMBER():</strong> Gets error number inside CATCH block</li>
+        <li><strong>NULL comparisons:</strong> NULL = NULL is UNKNOWN (not TRUE). Use IS NULL</li>
+        <li><strong>Clustered index:</strong> Physically sorts data. Only ONE per table. PRIMARY KEY creates it by default</li>
+        <li><strong>Non-clustered index:</strong> Separate structure. Multiple allowed per table</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tab-panel" id="tab-practice">
+    <div id="mcq-container"></div>
+  </div>
+  <div class="tab-panel" id="tab-cheatsheet">
+    <div class="revision-card">
+      <h3>⚡ SQL Quick Reference</h3>
+      <table class="formula-table">
+        <tr><th>Question</th><th>Answer</th></tr>
+        <tr><td>Error number in CATCH block</td><td>ERROR_NUMBER()</td></tr>
+        <tr><td>Average salary per dept</td><td>SELECT dept, avg(salary) FROM emp GROUP BY dept</td></tr>
+        <tr><td>PRIMARY KEY allows NULL?</td><td>NO</td></tr>
+        <tr><td>UNIQUE KEY allows NULL?</td><td>YES — one NULL</td></tr>
+        <tr><td>PRIMARY KEY creates index</td><td>Unique Clustered (default)</td></tr>
+        <tr><td>Trigger fires per</td><td>Statement (not per row)</td></tr>
+        <tr><td>INSERT INTO ... SELECT</td><td>Valid — inserts filtered rows</td></tr>
+        <tr><td>BEGIN TRANSACTION</td><td>Initiates transaction</td></tr>
+        <tr><td>COMMIT</td><td>Completes/saves transaction</td></tr>
+        <tr><td>ROLLBACK</td><td>Reverses entire transaction</td></tr>
+        <tr><td>SAVE TRANSACTION</td><td>Creates savepoint for partial rollback</td></tr>
+        <tr><td>SQL money → .NET type</td><td>decimal</td></tr>
+        <tr><td>NULL = NULL in SQL</td><td>UNKNOWN (not TRUE)</td></tr>
+      </table>
+    </div>
+  </div>
+</main>
+<script src="../js/app.js"></script>
+<script src="../data/sql-questions.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => { initMCQ(allSqlFinal3, 'mcq-container'); });
+</script>
+
+<!-- Floating Controls -->
+<div class="font-controls">
+  <button class="font-btn" onclick="setFontSize(currentFontSize+2)" title="Increase font size">A+</button>
+  <button class="font-btn" id="darkModeBtn" onclick="toggleDarkMode()" title="Toggle Dark Mode" style="font-size:1.2rem">🌙</button>
+  <button class="font-btn" onclick="setFontSize(currentFontSize-2)" title="Decrease font size">A-</button>
+</div>
+
+</body>
+</html>

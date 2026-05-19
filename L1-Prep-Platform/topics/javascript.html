@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript & jQuery – L1 Prep</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="site-logo"><span class="logo-icon">🎯</span><span>L1 Prep Platform</span></a>
+    <nav class="header-nav">
+      <a href="../index.html">🏠 Home</a>
+      <a href="linq-ef.html">LINQ &amp; EF</a>
+      <a href="adonet.html">ADO.NET</a>
+      <a href="csharp.html">C#/.NET</a>
+      <a href="aspnet.html">ASP.NET</a>
+      <a href="javascript.html" class="active">JS/jQuery</a>
+      <a href="sql.html">SQL</a>
+      <a href="angular.html">Angular</a>
+      <a href="testing.html">Testing</a>
+      <a href="code-mcq.html">Code MCQs</a>
+      <a href="pattern-mcq.html">Pattern MCQs</a>
+    </nav>
+  </div>
+</header>
+<main class="main-container">
+  <div class="topic-header">
+    <div class="topic-breadcrumb"><a href="../index.html">Home</a> › JavaScript &amp; jQuery</div>
+    <h1>📜 JavaScript &amp; jQuery</h1>
+    <p>JS fundamentals, DOM, events, jQuery selectors, AJAX, Bootstrap — all from real exam questions.</p>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab-revision">📖 Quick Revision</button>
+    <button class="tab-btn" data-tab="tab-practice">🎯 Practice MCQs</button>
+    <button class="tab-btn" data-tab="tab-cheatsheet">📋 Cheat Sheet</button>
+  </div>
+  <div class="tab-panel active" id="tab-revision">
+    <div class="revision-card">
+      <h3>🔑 JavaScript Key Facts</h3>
+      <ul>
+        <li><strong>JavaScript type:</strong> Object-Based (not pure OOP — prototype-based)</li>
+        <li><strong>All variables are objects:</strong> TRUE</li>
+        <li><strong>foreach loop:</strong> NOT available (use for...of or Array.forEach())</li>
+        <li><strong>NaN:</strong> Not a Number. typeof NaN === 'number' (quirk!)</li>
+        <li><strong>typeof null:</strong> 'object' (famous JS bug)</li>
+        <li><strong>undefined:</strong> declared but not assigned</li>
+        <li><strong>null:</strong> explicitly set to no value</li>
+        <li><strong>Local variable</strong> takes precedence over global (shadowing)</li>
+        <li><strong>'in' operator:</strong> checks if property exists in object</li>
+        <li><strong>Multiline comment:</strong> /* ... */ (NOT # like Python)</li>
+        <li><strong>'10' + 12 + 2 = '10122'</strong> (string concatenation left to right)</li>
+        <li><strong>replace('JS','JavaScript')</strong> replaces FIRST occurrence only</li>
+        <li><strong>switch uses ===</strong> (strict equality) internally</li>
+      </ul>
+    </div>
+    <div class="revision-card">
+      <h3>📋 jQuery Quick Reference</h3>
+      <table class="formula-table">
+        <tr><th>Selector/Method</th><th>Purpose</th></tr>
+        <tr><td>$('.className')</td><td>Select by class</td></tr>
+        <tr><td>$('#id')</td><td>Select by ID</td></tr>
+        <tr><td>$('div')</td><td>Select by element</td></tr>
+        <tr><td>$('[id$="txt"]')</td><td>Attribute ends with</td></tr>
+        <tr><td>$.getJSON(url)</td><td>AJAX GET returning JSON</td></tr>
+        <tr><td>$(sel).load(url)</td><td>Load HTML from server</td></tr>
+        <tr><td>addClass()</td><td>Add CSS class</td></tr>
+        <tr><td>removeClass()</td><td>Remove CSS class</td></tr>
+        <tr><td>toggleClass()</td><td>Toggle CSS class</td></tr>
+        <tr><td>deleteClass()</td><td>❌ DOES NOT EXIST</td></tr>
+        <tr><td>detach()</td><td>Remove but keep jQuery data</td></tr>
+        <tr><td>remove()</td><td>Remove and destroy jQuery data</td></tr>
+        <tr><td>on()</td><td>Attach event (replaces live())</td></tr>
+        <tr><td>off()</td><td>Remove event (replaces die())</td></tr>
+      </table>
+      <div class="tip-box">⚠️ live() and die() were REMOVED in jQuery 1.9. Use on() and off().</div>
+    </div>
+  </div>
+  <div class="tab-panel" id="tab-practice">
+    <div id="mcq-container"></div>
+  </div>
+  <div class="tab-panel" id="tab-cheatsheet">
+    <div class="revision-card">
+      <h3>⚡ JS/jQuery Quick Reference</h3>
+      <table class="formula-table">
+        <tr><th>Question</th><th>Answer</th></tr>
+        <tr><td>JavaScript type</td><td>Object-Based</td></tr>
+        <tr><td>Loop NOT in JS</td><td>foreach (use for...of)</td></tr>
+        <tr><td>NaN stands for</td><td>Not a Number</td></tr>
+        <tr><td>typeof null</td><td>'object' (JS quirk)</td></tr>
+        <tr><td>'10'+12+2</td><td>'10122' (string concat)</td></tr>
+        <tr><td>replace() replaces</td><td>FIRST occurrence only</td></tr>
+        <tr><td>switch uses</td><td>=== (strict equality)</td></tr>
+        <tr><td>Property exists check</td><td>'in' operator</td></tr>
+        <tr><td>Multiline comment</td><td>/* ... */</td></tr>
+        <tr><td>window.location</td><td>Get/set URL</td></tr>
+        <tr><td>Local vs Global variable</td><td>Local takes precedence</td></tr>
+        <tr><td>jQuery class selector</td><td>$('.className')</td></tr>
+        <tr><td>Wrong jQuery CSS method</td><td>deleteClass() — doesn't exist</td></tr>
+        <tr><td>Get JSON via AJAX</td><td>$.getJSON()</td></tr>
+        <tr><td>GLYPHICONS</td><td>Bootstrap icon library</td></tr>
+        <tr><td>document.forms.length</td><td>Number of forms on page</td></tr>
+        <tr><td>Unassigned array element</td><td>undefined</td></tr>
+      </table>
+    </div>
+  </div>
+</main>
+<script src="../js/app.js"></script>
+<script src="../data/js-questions.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => { initMCQ(allJsFinal3, 'mcq-container'); });
+</script>
+
+<!-- Floating Controls -->
+<div class="font-controls">
+  <button class="font-btn" onclick="setFontSize(currentFontSize+2)" title="Increase font size">A+</button>
+  <button class="font-btn" id="darkModeBtn" onclick="toggleDarkMode()" title="Toggle Dark Mode" style="font-size:1.2rem">🌙</button>
+  <button class="font-btn" onclick="setFontSize(currentFontSize-2)" title="Decrease font size">A-</button>
+</div>
+
+</body>
+</html>

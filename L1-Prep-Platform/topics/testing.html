@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Testing – L1 Prep</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="site-logo"><span class="logo-icon">🎯</span><span>L1 Prep Platform</span></a>
+    <nav class="header-nav">
+      <a href="../index.html">🏠 Home</a>
+      <a href="linq-ef.html">LINQ &amp; EF</a>
+      <a href="adonet.html">ADO.NET</a>
+      <a href="csharp.html">C#/.NET</a>
+      <a href="aspnet.html">ASP.NET</a>
+      <a href="javascript.html">JS/jQuery</a>
+      <a href="sql.html">SQL</a>
+      <a href="angular.html">Angular</a>
+      <a href="testing.html" class="active">Testing</a>
+      <a href="code-mcq.html">Code MCQs</a>
+      <a href="pattern-mcq.html">Pattern MCQs</a>
+    </nav>
+  </div>
+</header>
+<main class="main-container">
+  <div class="topic-header">
+    <div class="topic-breadcrumb"><a href="../index.html">Home</a> › Testing</div>
+    <h1>🧪 Testing (TDD, Selenium, BDD)</h1>
+    <p>TDD cycle, Selenium WebDriver, BDD/Gherkin, Acceptance TDD, Testing principles — all from real exam questions.</p>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab-revision">📖 Quick Revision</button>
+    <button class="tab-btn" data-tab="tab-practice">🎯 Practice MCQs</button>
+    <button class="tab-btn" data-tab="tab-cheatsheet">📋 Cheat Sheet</button>
+  </div>
+  <div class="tab-panel active" id="tab-revision">
+    <div class="revision-card">
+      <h3>🔄 TDD Cycle (MUST KNOW)</h3>
+      <div class="key-point">
+        <strong>RED → GREEN → REFACTOR</strong><br>
+        1. RED: Write a failing test first<br>
+        2. GREEN: Write minimum code to make it pass<br>
+        3. REFACTOR: Clean up code while keeping tests passing
+      </div>
+      <ul>
+        <li>TDD does NOT guarantee 100% code coverage</li>
+        <li>Testing happens BEFORE coding in TDD</li>
+        <li>Acceptance TDD (ATDD) = whole team activity, not just QA</li>
+      </ul>
+    </div>
+    <div class="revision-card">
+      <h3>🌐 Selenium WebDriver Key Methods</h3>
+      <table class="formula-table">
+        <tr><th>Method</th><th>Purpose</th></tr>
+        <tr><td><strong>getTitle()</strong></td><td>Read title of current page</td></tr>
+        <tr><td><strong>sendKeys()</strong></td><td>Simulate typing / set value</td></tr>
+        <tr><td>findElement(By.id())</td><td>Find element by ID</td></tr>
+        <tr><td>click()</td><td>Click an element</td></tr>
+        <tr><td>getText()</td><td>Get element text</td></tr>
+        <tr><td>getCurrentUrl()</td><td>Get current URL</td></tr>
+      </table>
+      <div class="key-point"><strong>C# Selenium:</strong> IWebDriver driver = new ChromeDriver();</div>
+    </div>
+    <div class="revision-card">
+      <h3>📋 7 Testing Principles</h3>
+      <ol>
+        <li>Testing shows presence of defects (not absence)</li>
+        <li>Exhaustive testing is impossible</li>
+        <li>Early testing saves cost</li>
+        <li>Defect clustering (80/20 rule)</li>
+        <li>Pesticide paradox (same tests stop finding bugs)</li>
+        <li><strong>Testing is context dependent</strong> (safety-critical ≠ e-commerce)</li>
+        <li>Absence of errors fallacy</li>
+      </ol>
+    </div>
+    <div class="revision-card">
+      <h3>🥒 Gherkin / BDD</h3>
+      <ul>
+        <li><strong>Feature:</strong> heading/title for a group of scenarios</li>
+        <li><strong>Background:</strong> common steps that run before EACH scenario</li>
+        <li><strong>Scenario:</strong> a single test case</li>
+        <li><strong>Given/When/Then:</strong> step keywords</li>
+        <li>Selenium is for WEB apps, NOT console apps</li>
+        <li>Selenium IDE = record and playback</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tab-panel" id="tab-practice">
+    <div id="mcq-container"></div>
+  </div>
+  <div class="tab-panel" id="tab-cheatsheet">
+    <div class="revision-card">
+      <h3>⚡ Testing Quick Reference</h3>
+      <table class="formula-table">
+        <tr><th>Question</th><th>Answer</th></tr>
+        <tr><td>TDD order</td><td>Red → Green → Refactor</td></tr>
+        <tr><td>TDD 100% coverage?</td><td>NO — not guaranteed</td></tr>
+        <tr><td>Testing before coding?</td><td>YES — in TDD</td></tr>
+        <tr><td>ATDD reserved for QA?</td><td>NO — whole team activity</td></tr>
+        <tr><td>Get page title (Selenium)</td><td>driver.getTitle()</td></tr>
+        <tr><td>Type into field (Selenium)</td><td>element.sendKeys()</td></tr>
+        <tr><td>Chrome driver (C#)</td><td>IWebDriver driver = new ChromeDriver()</td></tr>
+        <tr><td>Selenium for console apps?</td><td>NO — web apps only</td></tr>
+        <tr><td>Selenium record/playback</td><td>Selenium IDE</td></tr>
+        <tr><td>Gherkin Feature</td><td>Heading for scenarios</td></tr>
+        <tr><td>Gherkin Background</td><td>Common steps before each scenario</td></tr>
+        <tr><td>Context dependent principle</td><td>Safety-critical tested differently than e-commerce</td></tr>
+        <tr><td>Dynamic testing example</td><td>Code Coverage (requires execution)</td></tr>
+        <tr><td>Static testing examples</td><td>Code Review, Walkthrough, Desk Checking</td></tr>
+        <tr><td>Verification</td><td>Building product RIGHT (process)</td></tr>
+        <tr><td>Validation</td><td>Building the RIGHT product (customer needs)</td></tr>
+        <tr><td>CI benefit</td><td>Bugs caught earlier, less expensive to fix</td></tr>
+        <tr><td>Git type</td><td>Distributed VCS</td></tr>
+        <tr><td>TFVC type</td><td>Centralized VCS</td></tr>
+      </table>
+    </div>
+  </div>
+</main>
+<script src="../js/app.js"></script>
+<script src="../data/testing-questions.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => { initMCQ(allTestingFinal2, 'mcq-container'); });
+</script>
+
+<!-- Floating Controls -->
+<div class="font-controls">
+  <button class="font-btn" onclick="setFontSize(currentFontSize+2)" title="Increase font size">A+</button>
+  <button class="font-btn" id="darkModeBtn" onclick="toggleDarkMode()" title="Toggle Dark Mode" style="font-size:1.2rem">🌙</button>
+  <button class="font-btn" onclick="setFontSize(currentFontSize-2)" title="Decrease font size">A-</button>
+</div>
+
+</body>
+</html>

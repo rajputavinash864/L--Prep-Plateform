@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Code-Based MCQs – L1 Prep</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="site-logo"><span class="logo-icon">🎯</span><span>L1 Prep Platform</span></a>
+    <nav class="header-nav">
+      <a href="../index.html">🏠 Home</a>
+      <a href="linq-ef.html">LINQ &amp; EF</a>
+      <a href="adonet.html">ADO.NET</a>
+      <a href="csharp.html">C#/.NET</a>
+      <a href="aspnet.html">ASP.NET</a>
+      <a href="javascript.html">JS/jQuery</a>
+      <a href="sql.html">SQL</a>
+      <a href="angular.html">Angular</a>
+      <a href="testing.html">Testing</a>
+      <a href="code-mcq.html" class="active">Code MCQs</a>
+      <a href="pattern-mcq.html">Pattern MCQs</a>
+    </nav>
+  </div>
+</header>
+<main class="main-container">
+  <div class="topic-header" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);">
+    <div class="topic-breadcrumb"><a href="../index.html">Home</a> › Code-Based MCQs</div>
+    <h1>💻 Code-Based MCQs</h1>
+    <p>130 output-prediction and concept questions — OOPs, Inheritance, Polymorphism, Strings, Collections, LINQ, Generics, SQL, Web API, EF, DI, MVC and more.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab-revision">📖 Quick Tips</button>
+    <button class="tab-btn" data-tab="tab-practice">🎯 Practice MCQs (130 Qs)</button>
+  </div>
+
+  <div class="tab-panel active" id="tab-revision">
+    <div class="revision-card">
+      <h3>🔑 Top 15 Interview Traps (Must Know)</h3>
+      <ol>
+        <li><strong>Constructor order:</strong> Base → Derived (top to bottom). Destructor: Derived → Base.</li>
+        <li><strong>virtual + override = polymorphic.</strong> new keyword = method hiding (NOT polymorphic).</li>
+        <li><strong>Static methods are NEVER polymorphic</strong> — resolved by declared type, not actual type.</li>
+        <li><strong>sealed override</strong> = no further overriding allowed. Compile error if subclass tries.</li>
+        <li><strong>String is immutable</strong> — ToUpper(), Replace() etc. return NEW strings. Assign back!</li>
+        <li><strong>Arrays are reference types</strong> — b = a copies reference. Modifying b affects a.</li>
+        <li><strong>Structs are value types</strong> — p2 = p1 copies value. Modifying p2 doesn't affect p1.</li>
+        <li><strong>x++ vs ++x:</strong> x++ uses then increments. ++x increments then uses.</li>
+        <li><strong>LINQ is lazily evaluated</strong> — query runs only when enumerated (ToList, foreach, etc.).</li>
+        <li><strong>out parameter MUST be assigned</strong> inside method. Compile error if not.</li>
+        <li><strong>finally always runs</strong> — even with return in try. finally return overrides try return.</li>
+        <li><strong>Static constructor runs ONCE</strong> before first use. Instance constructor runs per new.</li>
+        <li><strong>Boxing copies value</strong> — changing original doesn't affect boxed copy.</li>
+        <li><strong>Nullable arithmetic:</strong> any operation with null = null.</li>
+        <li><strong>int/int = integer division</strong> (truncates). 10/3 = 3. Use 10.0/3 for decimal.</li>
+      </ol>
+    </div>
+    <div class="revision-card">
+      <h3>📊 Quick Reference Table</h3>
+      <table class="formula-table">
+        <tr><th>Concept</th><th>Key Rule</th></tr>
+        <tr><td>virtual + override</td><td>Polymorphic — actual type decides</td></tr>
+        <tr><td>new (method hiding)</td><td>NOT polymorphic — declared type decides</td></tr>
+        <tr><td>static method</td><td>NEVER polymorphic</td></tr>
+        <tr><td>sealed override</td><td>Cannot be overridden further</td></tr>
+        <tr><td>abstract method</td><td>MUST be overridden</td></tr>
+        <tr><td>base.M()</td><td>Calls immediate parent's implementation</td></tr>
+        <tr><td>String immutability</td><td>All methods return new string</td></tr>
+        <tr><td>Array = reference type</td><td>Assignment copies reference</td></tr>
+        <tr><td>Struct = value type</td><td>Assignment copies value</td></tr>
+        <tr><td>x++</td><td>Use current value, then increment</td></tr>
+        <tr><td>++x</td><td>Increment first, then use</td></tr>
+        <tr><td>LINQ deferred</td><td>Executes at ToList/foreach/Count etc.</td></tr>
+        <tr><td>out parameter</td><td>Must be assigned inside method</td></tr>
+        <tr><td>ref parameter</td><td>Must be initialized before passing</td></tr>
+        <tr><td>finally</td><td>Always runs, even with return/exception</td></tr>
+        <tr><td>static constructor</td><td>Runs once, before first use</td></tr>
+        <tr><td>const</td><td>Compile-time constant, cannot change</td></tr>
+        <tr><td>readonly</td><td>Set in constructor only</td></tr>
+        <tr><td>int/int</td><td>Integer division (truncates)</td></tr>
+        <tr><td>Nullable + null</td><td>Result is null</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tab-practice">
+    <div id="mcq-container"></div>
+  </div>
+</main>
+
+<script src="../js/app.js"></script>
+<script src="../data/code-mcq-questions.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    initMCQ(allCodeMcqFinal3, 'mcq-container');
+  });
+</script>
+
+<!-- Floating Controls -->
+<div class="font-controls">
+  <button class="font-btn" onclick="setFontSize(currentFontSize+2)" title="Increase font size">A+</button>
+  <button class="font-btn" id="darkModeBtn" onclick="toggleDarkMode()" title="Toggle Dark Mode" style="font-size:1.2rem">🌙</button>
+  <button class="font-btn" onclick="setFontSize(currentFontSize-2)" title="Decrease font size">A-</button>
+</div>
+
+</body>
+</html>

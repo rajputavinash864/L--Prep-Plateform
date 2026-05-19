@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LINQ &amp; Entity Framework – L1 Prep</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="site-logo">
+      <span class="logo-icon">🎯</span>
+      <span>L1 Prep Platform</span>
+    </a>
+    <nav class="header-nav">
+      <a href="../index.html">🏠 Home</a>
+      <a href="linq-ef.html" class="active">LINQ &amp; EF</a>
+      <a href="adonet.html">ADO.NET</a>
+      <a href="csharp.html">C#/.NET</a>
+      <a href="aspnet.html">ASP.NET</a>
+      <a href="javascript.html">JS/jQuery</a>
+      <a href="sql.html">SQL</a>
+      <a href="angular.html">Angular</a>
+      <a href="testing.html">Testing</a>
+      <a href="code-mcq.html">Code MCQs</a>
+      <a href="pattern-mcq.html">Pattern MCQs</a>
+    </nav>
+  </div>
+</header>
+
+<main class="main-container">
+
+  <div class="topic-header">
+    <div class="topic-breadcrumb"><a href="../index.html">Home</a> › LINQ &amp; Entity Framework</div>
+    <h1>🔗 LINQ &amp; Entity Framework</h1>
+    <p>Master LINQ operators, EF approaches, DbContext, Lazy Loading, and more — all from real exam questions.</p>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab-revision">📖 Quick Revision</button>
+    <button class="tab-btn" data-tab="tab-practice">🎯 Practice MCQs</button>
+    <button class="tab-btn" data-tab="tab-formulas">📋 Key Formulas &amp; Syntax</button>
+  </div>
+
+  <!-- TAB: REVISION -->
+  <div class="tab-panel active" id="tab-revision">
+
+    <div class="revision-card">
+      <h3>🔗 What is LINQ?</h3>
+      <p><strong>LINQ (Language Integrated Query)</strong> is a set of features in .NET that allows querying data from different sources using a unified syntax directly in C#.</p>
+      <div class="key-point"><strong>Best Feature:</strong> Consistent programming model regardless of the type of data (DB, XML, in-memory collections).</div>
+      <ul>
+        <li><strong>LINQ to Objects</strong> — queries in-memory collections (arrays, lists)</li>
+        <li><strong>LINQ to SQL / LINQ to Entities</strong> — queries databases via EF</li>
+        <li><strong>LINQ to XML</strong> — queries XML documents</li>
+      </ul>
+      <div class="key-point"><strong>Key Fact:</strong> LINQ bridges the gap between the world of objects and the world of data.</div>
+    </div>
+
+    <div class="revision-card">
+      <h3>📋 LINQ Operator Categories (EXAM FAVOURITE)</h3>
+      <table class="formula-table">
+        <tr><th>Category</th><th>Operators</th></tr>
+        <tr><td><strong>Filtering</strong></td><td>where, OfType</td></tr>
+        <tr><td><strong>Projection</strong></td><td>select, selectMany</td></tr>
+        <tr><td><strong>Ordering</strong></td><td>orderby, orderby descending, ThenBy, ThenByDescending</td></tr>
+        <tr><td><strong>Grouping</strong></td><td>group by</td></tr>
+        <tr><td><strong>Set</strong></td><td>Union, Intersect, Except, Distinct</td></tr>
+        <tr><td><strong>Aggregate</strong></td><td>Sum, Count, Min, Max, Average, Aggregate</td></tr>
+        <tr><td><strong>Element</strong></td><td>First, FirstOrDefault, Single, SingleOrDefault, Last</td></tr>
+        <tr><td><strong>Partitioning</strong></td><td>Take, Skip, TakeWhile, SkipWhile</td></tr>
+        <tr><td><strong>Join</strong></td><td>join, GroupJoin</td></tr>
+      </table>
+      <div class="tip-box">⚠️ <strong>NOT a LINQ operator type:</strong> Event Operators — this is a common trick question!</div>
+    </div>
+
+    <div class="revision-card">
+      <h3>🔑 Critical LINQ Methods (Memorize These)</h3>
+      <table class="formula-table">
+        <tr><th>Method</th><th>Behaviour</th><th>Exception?</th></tr>
+        <tr><td>First()</td><td>Returns first element</td><td>Yes, if empty</td></tr>
+        <tr><td>FirstOrDefault()</td><td>Returns first or default(T)</td><td>No</td></tr>
+        <tr><td>Single()</td><td>Returns single element</td><td>Yes, if 0 or &gt;1 match</td></tr>
+        <tr><td>SingleOrDefault()</td><td>Returns single or default(T)</td><td>Yes, if &gt;1 match</td></tr>
+        <tr><td>Distinct()</td><td>Removes duplicates</td><td>No</td></tr>
+        <tr><td>Intersect()</td><td>Common elements (A∩B)</td><td>No</td></tr>
+        <tr><td>Union()</td><td>All unique elements (A∪B)</td><td>No</td></tr>
+        <tr><td>Except()</td><td>Elements in A not in B (A-B)</td><td>No</td></tr>
+        <tr><td>Aggregate()</td><td>Cumulative operation (fold/reduce)</td><td>Yes, if empty</td></tr>
+        <tr><td>OrderBy().ThenBy()</td><td>Primary + secondary sort</td><td>No</td></tr>
+      </table>
+      <div class="key-point"><strong>Default values:</strong> int → 0, bool → false, reference types → null</div>
+    </div>
+
+    <div class="revision-card">
+      <h3>🏗️ Entity Framework Approaches (VERY IMPORTANT)</h3>
+      <table class="formula-table">
+        <tr><th>Approach</th><th>Starting Point</th><th>Key Tool</th></tr>
+        <tr><td><strong>Code First</strong></td><td>Write C# classes first</td><td>Data Annotations / Fluent API</td></tr>
+        <tr><td><strong>Model First</strong></td><td>Design model in edmx designer</td><td>EF Designer (Visual Studio)</td></tr>
+        <tr><td><strong>Database First</strong></td><td>Existing database</td><td>Reverse engineering</td></tr>
+      </table>
+      <div class="key-point">
+        <strong>Code First FK:</strong> Use <code>Data Annotation</code> ([ForeignKey], [Key]) or Fluent API<br>
+        <strong>Model First:</strong> Creates DB from scratch using edmx file<br>
+        <strong>Pluralization:</strong> Override <code>OnModelCreating()</code> to configure
+      </div>
+    </div>
+
+    <div class="revision-card">
+      <h3>⚡ Entity Framework Key Methods</h3>
+      <table class="formula-table">
+        <tr><th>Method</th><th>Purpose</th></tr>
+        <tr><td><strong>SaveChanges()</strong></td><td>Persists all tracked changes to DB (INSERT/UPDATE/DELETE)</td></tr>
+        <tr><td><strong>OnModelCreating()</strong></td><td>Override to configure model with Fluent API / pluralization</td></tr>
+        <tr><td><strong>ValidateEntity()</strong></td><td>Custom validation during SaveChanges</td></tr>
+        <tr><td><strong>AddRange()</strong></td><td>Add multiple entities at once</td></tr>
+        <tr><td><strong>Find(id)</strong></td><td>Find entity by primary key</td></tr>
+        <tr><td><strong>Include()</strong></td><td>Eager loading of related entities</td></tr>
+      </table>
+    </div>
+
+    <div class="revision-card">
+      <h3>🔄 EF Loading Strategies</h3>
+      <ul>
+        <li><strong>Lazy Loading:</strong> Related data loaded automatically when navigation property is accessed. Best for "load on demand" scenarios.</li>
+        <li><strong>Eager Loading:</strong> Related data loaded upfront using <code>Include()</code>. Best when you know you'll need related data.</li>
+        <li><strong>Explicit Loading:</strong> Manually load related data using <code>Load()</code>.</li>
+      </ul>
+      <div class="key-point"><strong>Exam Tip:</strong> "Load orders when customer clicks Orders tab" = <strong>Lazy Loading</strong></div>
+    </div>
+
+    <div class="revision-card">
+      <h3>📝 LINQ Query Syntax Rules</h3>
+      <div class="code-block">
+<span class="cm">// Query Syntax (SQL-like)</span>
+<span class="kw">var</span> query = <span class="kw">from</span> item <span class="kw">in</span> collection
+             <span class="kw">where</span> item.Length &gt; <span class="num">6</span>
+             <span class="kw">orderby</span> item
+             <span class="kw">select</span> item;
+
+<span class="cm">// Method Syntax (Lambda)</span>
+<span class="kw">var</span> query = collection
+    .Where(item =&gt; item.Length &gt; <span class="num">6</span>)
+    .OrderBy(item =&gt; item)
+    .Select(item =&gt; item);
+
+<span class="cm">// Grouping</span>
+<span class="kw">var</span> grouped = <span class="kw">from</span> s <span class="kw">in</span> staff
+              <span class="kw">group</span> s <span class="kw">by</span> s.Dept_Code <span class="kw">into</span> g
+              <span class="kw">select new</span> { Dept = g.Key, MaxSal = g.Max(x =&gt; x.Salary) };
+      </div>
+      <div class="tip-box">⚠️ Order matters: <strong>from → where → orderby → select</strong>. 'having' is SQL only — NOT valid in LINQ!</div>
+    </div>
+
+  </div>
+
+  <!-- TAB: PRACTICE MCQs -->
+  <div class="tab-panel" id="tab-practice">
+    <div id="mcq-container"></div>
+  </div>
+
+  <!-- TAB: FORMULAS -->
+  <div class="tab-panel" id="tab-formulas">
+    <div class="revision-card">
+      <h3>🔑 Quick Reference Cheat Sheet</h3>
+      <table class="formula-table">
+        <tr><th>Concept</th><th>Answer</th></tr>
+        <tr><td>Best LINQ feature</td><td>Consistent programming model regardless of data type</td></tr>
+        <tr><td>SET operators</td><td>Union, Intersect, Except, Distinct</td></tr>
+        <tr><td>Projection operator</td><td>select</td></tr>
+        <tr><td>Remove duplicates</td><td>Distinct()</td></tr>
+        <tr><td>Common elements</td><td>Intersect()</td></tr>
+        <tr><td>Cumulative operation</td><td>Aggregate()</td></tr>
+        <tr><td>First even number</td><td>FirstOrDefault(n =&gt; n % 2 == 0)</td></tr>
+        <tr><td>EF save to DB</td><td>SaveChanges()</td></tr>
+        <tr><td>EF Code First FK</td><td>Data Annotation</td></tr>
+        <tr><td>EF edmx designer</td><td>Model First</td></tr>
+        <tr><td>EF existing DB</td><td>Database First</td></tr>
+        <tr><td>Load on demand</td><td>Lazy Loading</td></tr>
+        <tr><td>Configure model</td><td>OnModelCreating()</td></tr>
+        <tr><td>Secondary sort</td><td>ThenBy()</td></tr>
+        <tr><td>NOT a LINQ operator type</td><td>Event Operators</td></tr>
+        <tr><td>int default value</td><td>0</td></tr>
+        <tr><td>reference type default</td><td>null</td></tr>
+      </table>
+    </div>
+
+    <div class="revision-card">
+      <h3>⚡ Aggregate Examples</h3>
+      <div class="code-block">
+int[] nums = {1, 2, 3, 4, 5};
+
+<span class="cm">// Sum = 15</span>
+nums.Aggregate((a, b) =&gt; a + b);
+
+<span class="cm">// Product = 120</span>
+nums.Aggregate((a, b) =&gt; a * b);
+
+<span class="cm">// Sum using Sum()</span>
+nums.Sum();  <span class="cm">// = 15</span>
+
+<span class="cm">// Count</span>
+nums.Count();  <span class="cm">// = 5</span>
+      </div>
+    </div>
+
+    <div class="revision-card">
+      <h3>🔄 Set Operators Visual</h3>
+      <div class="code-block">
+int[] A = {1, 2, 3, 4, 5, 6, 7, 8, 9};
+int[] B = {6, 7, 4, 10};
+
+A.Intersect(B)  <span class="cm">// {4, 6, 7}  — common</span>
+A.Union(B)      <span class="cm">// {1,2,3,4,5,6,7,8,9,10} — all unique</span>
+A.Except(B)     <span class="cm">// {1,2,3,5,8,9} — in A but not B</span>
+
+int[] dup = {2, 4, 6, 8, 10, 4, 10};
+dup.Distinct()  <span class="cm">// {2, 4, 6, 8, 10} — no duplicates</span>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script src="../js/app.js"></script>
+<script src="../data/linq-ef-questions.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    initMCQ(allLinqFinal, 'mcq-container');
+  });
+</script>
+
+<!-- Floating Controls -->
+<div class="font-controls">
+  <button class="font-btn" onclick="setFontSize(currentFontSize+2)" title="Increase font size">A+</button>
+  <button class="font-btn" id="darkModeBtn" onclick="toggleDarkMode()" title="Toggle Dark Mode" style="font-size:1.2rem">🌙</button>
+  <button class="font-btn" onclick="setFontSize(currentFontSize-2)" title="Decrease font size">A-</button>
+</div>
+
+</body>
+</html>
